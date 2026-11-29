@@ -1,104 +1,119 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home</title>
-  <link rel="icon" type="image/png" href="/Immagini/Logo/PNG/Marchio Nero quadrato.jpg" height="16px">
-  <link rel="stylesheet" href="./styles.css"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<style>
 
-}
-p{
-  margin: 0%;
-}
-.cantiere {
-  text-align: center;
-  position: relative;
-    }
-.button:link, .button:visited {
-  background-color: #FFB200;
-  color: black;
-  border: 1em solid;
-  padding: 15px 25px;
-  text-align: center;
-  text-decoration: none;
-  display: block;}
+  <title>Elia Pilati — Personal Website</title>
 
-.button:hover, .button:active {
-  background-color: #A31D1D;}
+  <meta name="description"
+    content="Personal website of Elia Pilati. Articles, games, research and other projects.">
 
-  #div1 {
-    width: 50%;
-    margin-left: 25%;
-  }
-  #div1 p{
-      font-size: 2em;
-      margin-top: 0,5em;
-      margin-bottom: 1em;
+  <link rel="icon" type="image/png"
+    href="./Immagini/Logo/PNG/Marchio Nero quadrato.jpg">
 
-  }
-  #creativity{
-    text-align: center;
-  }
-  #div2{
-    font-size: 2em;
-    width: 50%;
-    margin-left: 25%;
-  
-  }
-  #div2 ul,h3{
-    margin: 0%;
-        }
-
-  h3{
-    margin-bottom: 1em;
-  }
-  .divpiede{
-    width: 100%;
-  }
-  .divpiede p{
-    text-align: center;
-    margin-top: 1em;
-    margin-bottom: 1em;
-  }
-
-</style>
-
+  <link rel="stylesheet" href="./styles.css">
 </head>
+
 <body>
-  <div class="cantiere">
-  <a class="button" href="./Public/work_in_progress.html"><h2>Work in progress!</h2></a>
 
-</div>
-  <div class="divlogo">
-<a href="./Portfolio/about_me.html"><img class="imglogo" src="./Immagini/Logo/PNG/Marchio_bluw.png" alt="go to about me"/></a>
-</div>
+  <div class="page">
 
+    <header class="site-header">
 
-<div id="div1">
+      <a class="site-name" href="./index.html">
+        Elia Pilati
+      </a>
 
-<p id="creativity">There is no rigor outside creativity</p>
-<p>On this site you may find my works and analysis on various topic.
-All are free to be read and used. If <i>tiene alguna pregunta</i> <a href="mailto:pilati.elia@gmail.com">ask me</a>.<br />
-</div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="./Portfolio/about_me.html">About</a>
+        <a href="./Public/Articles/Articles.html">Articles</a>
+        <a href="./Public/Games/Games.html">Games</a>
+      </nav>
 
+    </header>
 
-<div id="div2">
-    <h3>You may check</h3>
-      <ul>
-      <li><a href="./Public/Articles/Articles.html">Articles</a></li>
-      <li><a href="./Public/Games/Games.html">Games</a></li>
-      <li>Other projects</li>
-    </ul>
-</div>
+    <main>
+
+      <section class="hero">
+
+        <div class="hero-logo">
+          <a href="./Portfolio/about_me.html">
+            <img
+              class="logo"
+              src="./Immagini/Logo/PNG/Marchio_bluw.png"
+              alt="Elia Pilati">
+          </a>
+        </div>
+
+        <div class="hero-content">
+
+          <p class="eyebrow">
+            Writing · Art · Research
+          </p>
+
+          <h1>
+            There is no rigor outside creativity.
+          </h1>
+
+          <p>
+            On this site you may find my works and analyses
+            on various topics. All are free to be read and used.
+            If <i>tiene alguna pregunta</i>,
+            <a href="mailto:elia.pilati@gmail.com">ask me</a>.
+          </p>
+
+        </div>
+
+      </section>
+
+      <section>
+
+        <div class="section-heading">
+          <span class="section-number">01</span>
+          <h2>Explore</h2>
+        </div>
+
+        <ul class="editorial-list">
+
+          <li>
+            <a href="./Public/Articles/Articles.html">
+              <span>Articles</span>
+              <span class="arrow">↗</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="./Public/Games/Games.html">
+              <span>Games</span>
+              <span class="arrow">↗</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="./Portfolio/about_me.html">
+              <span>About me</span>
+              <span class="arrow">↗</span>
+            </a>
+          </li>
+
+        </ul>
+
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Elia Pilati</span>
+      <a href="mailto:elia.pilati@gmail.com">Get in touch</a>
+    </footer>
+
+  </div>
+
 </body>
-<foot>
-  <div class="divpiede">
-    <p> Click the logo to navigate, see where it takes you</p>
+</html>
   </div>
   </foot>
 </html>
