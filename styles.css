@@ -719,3 +719,26 @@ p {
     font-size: 0.62rem;
   }
 }
+
+
+/* ================================================
+   LITERATURE — PUBLICATION SUBSECTIONS
+================================================ */
+
+.publication-subsection {
+  margin-top: 55px;
+}
+
+.publication-subsection .eyebrow {
+  margin-bottom: 12px;
+}
+
+.publication-intro {
+  max-width: 650px;
+  margin-bottom: 20px;
+
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
