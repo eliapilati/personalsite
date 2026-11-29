@@ -9,7 +9,33 @@
   <title>Games — Elia Pilati</title>
 
   <meta name="description"
-    content="Games, interactive experiments and personal challenges by Elia Pilati.">
+    content="Board games, interactive experiments and personal challenges by Elia Pilati.">
+
+  <meta name="theme-color" content="#f5f3ee">
+
+  <link rel="icon" type="image/png"
+    href="../../Immagini/Logo/PNG/Marchio Nero.png">
+
+  <!-- Set the theme before loading the stylesheet. -->
+  <script>
+    (function () {
+      let theme;
+
+      try {
+        theme = localStorage.getItem("theme");
+      } catch (error) {
+        theme = null;
+      }
+
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
 
   <link rel="stylesheet" href="../../styles.css">
 </head>
@@ -18,6 +44,7 @@
 
   <div class="page">
 
+    <!-- HEADER -->
     <header class="site-header">
 
       <a class="site-name" href="../../index.html">
@@ -25,41 +52,89 @@
       </a>
 
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="../../Portfolio/about_me.html">About</a>
-        <a href="../Articles/Articles.html">Articles</a>
-        <a href="./Games.html" aria-current="page">Games</a>
+
+        <a href="../../Portfolio/about_me.html">
+          About
+        </a>
+
+        <a href="../Articles/Articles.html">
+          Articles
+        </a>
+
+        <a href="./Games.html" aria-current="page">
+          Games
+        </a>
+
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to dark theme"
+          aria-pressed="false">
+          Night mode
+        </button>
+
       </nav>
 
     </header>
 
+
+    <!-- MAIN CONTENT -->
     <main>
 
-      <p class="page-label">Play and experimentation</p>
+      <!-- PAGE INTRODUCTION -->
+      <section class="home-hero">
 
-      <h1>Games</h1>
+        <div>
 
-      <p class="intro">
-        Games, interactive experiments and personal challenges.
-      </p>
+          <p class="home-meta">
+            Play · Experiments · Projects
+          </p>
+
+          <h1>
+            Games.
+          </h1>
+
+        </div>
+
+        <div class="home-intro">
+
+          <p>
+            Games, interactive experiments and personal challenges.
+            A space for testing ideas, exploring rules and
+            occasionally taking things less seriously.
+          </p>
+
+        </div>
+
+      </section>
+
 
       <!-- BOARDGAMES -->
+      <section class="editorial-section">
 
-      <section>
-
-        <div class="section-heading">
-          <span class="section-number">01</span>
-          <h2>Boardgames</h2>
+        <div class="editorial-section-header">
+          <span>01 / Boardgames</span>
+          <span>Games and design</span>
         </div>
 
         <ul class="editorial-list">
 
           <li>
-            <a href="https://boardgamegeek.com/boardgame/437197/ciucioi"
-               target="_blank"
-               rel="noopener noreferrer">
+            <a
+              href="https://boardgamegeek.com/boardgame/437197/ciucioi"
+              target="_blank"
+              rel="noopener noreferrer">
 
-              <span>Ciucioi</span>
-              <span class="arrow">↗</span>
+              <span>
+                Ciucioi
+
+                <span class="category-description">
+                  Board game project
+                </span>
+              </span>
+
+              <span class="arrow" aria-hidden="true">↗</span>
 
             </a>
           </li>
@@ -68,13 +143,13 @@
 
       </section>
 
+
       <!-- INTERACTIVE -->
+      <section class="editorial-section">
 
-      <section>
-
-        <div class="section-heading">
-          <span class="section-number">02</span>
-          <h2>Interactive</h2>
+        <div class="editorial-section-header">
+          <span>02 / Interactive</span>
+          <span>Digital experiments</span>
         </div>
 
         <ul class="editorial-list">
@@ -82,8 +157,15 @@
           <li>
             <a href="./smashthepainting.html">
 
-              <span>Smash the Painting</span>
-              <span class="arrow">↗</span>
+              <span>
+                Smash the Painting
+
+                <span class="category-description">
+                  An interactive experiment
+                </span>
+              </span>
+
+              <span class="arrow" aria-hidden="true">↗</span>
 
             </a>
           </li>
@@ -92,13 +174,13 @@
 
       </section>
 
+
       <!-- PERSONAL CHALLENGES -->
+      <section class="editorial-section">
 
-      <section>
-
-        <div class="section-heading">
-          <span class="section-number">03</span>
-          <h2>Personal challenges</h2>
+        <div class="editorial-section-header">
+          <span>03 / Personal challenges</span>
+          <span>Experiments and self-imposed rules</span>
         </div>
 
         <ul class="editorial-list">
@@ -106,19 +188,35 @@
           <li>
             <a href="./artgallery.html">
 
-              <span>Art Gallery</span>
-              <span class="arrow">↗</span>
+              <span>
+                Art Gallery
+
+                <span class="category-description">
+                  A personal challenge
+                </span>
+              </span>
+
+              <span class="arrow" aria-hidden="true">↗</span>
 
             </a>
           </li>
 
           <li>
-            <a href="">
+            <div class="category-entry">
 
-              <span>Exhibitions projects</span>
-              <span class="arrow">↗</span>
+              <span>
+                Exhibitions projects
 
-            </a>
+                <span class="category-description">
+                  Ideas and exhibition experiments
+                </span>
+              </span>
+
+              <span class="category-status">
+                In preparation
+              </span>
+
+            </div>
           </li>
 
         </ul>
@@ -127,6 +225,8 @@
 
     </main>
 
+
+    <!-- FOOTER -->
     <footer class="site-footer">
 
       <span>© 2026 Elia Pilati</span>
@@ -138,6 +238,46 @@
     </footer>
 
   </div>
+
+
+  <!-- THEME SWITCHING -->
+  <script>
+    (function () {
+      const toggle = document.getElementById("theme-toggle");
+
+      if (!toggle) return;
+
+      function updateToggle(theme) {
+        const isDark = theme === "dark";
+
+        toggle.textContent = isDark ? "Day mode" : "Night mode";
+
+        toggle.setAttribute(
+          "aria-label",
+          isDark ? "Switch to light theme" : "Switch to dark theme"
+        );
+
+        toggle.setAttribute("aria-pressed", String(isDark));
+      }
+
+      updateToggle(document.documentElement.dataset.theme);
+
+      toggle.addEventListener("click", function () {
+        const current = document.documentElement.dataset.theme;
+        const next = current === "dark" ? "light" : "dark";
+
+        document.documentElement.dataset.theme = next;
+
+        try {
+          localStorage.setItem("theme", next);
+        } catch (error) {
+          // The theme still works if browser storage is unavailable.
+        }
+
+        updateToggle(next);
+      });
+    })();
+  </script>
 
 </body>
 </html>
