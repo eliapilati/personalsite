@@ -7,20 +7,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Articles — Elia Pilati</title>
-
-  <meta name="description"
-    content="Articles and research by Elia Pilati on literature, art and comics.">
-
+  <meta name="description" content="Articles and research by Elia Pilati on literature, art and comics.">
   <meta name="theme-color" content="#f5f3ee">
 
-  <link rel="icon" type="image/png"
-    href="../../Immagini/Logo/PNG/Marchio Nero.png">
+  <link rel="icon" type="image/png" href="../../Immagini/Logo/PNG/Marchio Nero.png">
 
-  <!-- Set the theme before loading the stylesheet. -->
   <script>
     (function () {
       let theme;
-
       try {
         theme = localStorage.getItem("theme");
       } catch (error) {
@@ -28,9 +22,7 @@
       }
 
       if (theme !== "light" && theme !== "dark") {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
 
       document.documentElement.dataset.theme = theme;
@@ -38,138 +30,192 @@
   </script>
 
   <link rel="stylesheet" href="../../styles.css">
+
+  <style>
+    .accent-period { color: var(--accent); }
+
+    .category-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .category-main {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .category-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+      line-height: 1.05;
+    }
+
+    .category-topics {
+      margin-top: 5px;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      line-height: 1.5;
+      letter-spacing: 0.025em;
+    }
+
+    .category-topics i {
+      padding: 0 5px;
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .category-action {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-shrink: 0;
+    }
+
+    .category-count {
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+    }
+
+    .category-status {
+      white-space: nowrap;
+    }
+
+    .category-link .arrow {
+      color: var(--accent);
+    }
+
+    .editorial-note {
+      padding-bottom: 70px;
+    }
+
+    @media (max-width: 700px) {
+      .category-link { gap: 12px; }
+      .category-title { font-size: 1.9rem; }
+      .category-topics {
+        max-width: 270px;
+        font-size: 0.62rem;
+      }
+      .category-action { gap: 10px; }
+      .category-count { display: none; }
+      .editorial-note { padding-bottom: 45px; }
+    }
+  </style>
 </head>
 
 <body>
 
   <div class="page">
 
-    <!-- HEADER -->
     <header class="site-header">
 
-      <a class="site-name" href="../../index.html">
-        Elia Pilati
+      <a class="brand" href="../../index.html" aria-label="Elia Pilati — Home">
+        <img class="logo-black" src="../../Immagini/Logo/PNG/Marchio Nero.png" alt="">
+        <img class="logo-white" src="../../Immagini/Logo/PNG/Marchio Invertito.png" alt="">
       </a>
 
       <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../Portfolio/about_me.html">About</a>
+        <a href="./Articles.html" aria-current="page">Articles</a>
+        <a href="../Games/Games.html">Games</a>
 
-        <a href="../../Portfolio/about_me.html">
-          About
-        </a>
-
-        <a href="./Articles.html" aria-current="page">
-          Articles
-        </a>
-
-        <a href="../Games/Games.html">
-          Games
-        </a>
-
-        <button
-          class="theme-toggle"
-          id="theme-toggle"
-          type="button"
-          aria-label="Switch to dark theme"
-          aria-pressed="false">
+        <button class="theme-toggle" id="theme-toggle" type="button"
+          aria-label="Switch to dark theme" aria-pressed="false">
           Night mode
         </button>
-
       </nav>
 
     </header>
 
-
-    <!-- MAIN CONTENT -->
     <main>
 
-      <!-- PAGE INTRODUCTION -->
       <section class="home-hero">
 
         <div>
-
-          <p class="home-meta">
-            Writing · Research · Critical essays
-          </p>
-
-          <h1>
-            Articles.
-          </h1>
-
+          <p class="home-meta">Writing · Research · Critical essays</p>
+          <h1>Articles<span class="accent-period">.</span></h1>
         </div>
 
         <div class="home-intro">
-
           <p>
-            Writings and reflections on different forms
-            of cultural expression. Literature, art and comics:
-            subjects approached without disciplinary boundaries.
+            Writings and reflections on different forms of cultural expression.
+            Literature, art and comics: subjects approached across disciplinary
+            boundaries, collected here as an evolving archive.
           </p>
-
         </div>
 
       </section>
 
-
-      <!-- SUBJECTS -->
-      <section class="editorial-section">
+      <section class="editorial-section" aria-labelledby="subjects-heading">
 
         <div class="editorial-section-header">
-          <span>01 / Subjects</span>
-          <span>Browse by category</span>
+          <span id="subjects-heading">01 / Subjects</span>
+          <span>Browse the archive</span>
         </div>
-
 
         <ul class="editorial-list">
 
-          <!-- LITERATURE -->
           <li>
-            <a href="./Literature.html">
+            <a href="./Literature.html" class="category-link">
 
-              <span>
-                Literature
+              <span class="category-main">
+                <span class="category-title">Literature</span>
                 <span class="category-description">
                   Poetry, prose and literary criticism
                 </span>
+                <span class="category-topics">
+                  Academic writing <i>·</i> Essays <i>·</i> Literary notes
+                </span>
               </span>
 
-              <span class="arrow" aria-hidden="true">↗</span>
+              <span class="category-action">
+                <span class="category-count">01</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </span>
 
             </a>
           </li>
 
-
-          <!-- ART -->
           <li>
-            <div class="category-entry">
+            <div class="category-entry category-link">
 
-              <span>
-                Art
+              <span class="category-main">
+                <span class="category-title">Art</span>
                 <span class="category-description">
                   Art history, exhibitions and visual culture
                 </span>
+                <span class="category-topics">
+                  Artists <i>·</i> Exhibitions <i>·</i> Critical essays
+                </span>
               </span>
 
-              <span class="category-status">
-                Coming soon
+              <span class="category-action">
+                <span class="category-status">Coming soon</span>
               </span>
 
             </div>
           </li>
 
-
-          <!-- COMICS -->
           <li>
-            <div class="category-entry">
+            <div class="category-entry category-link">
 
-              <span>
-                Comics
+              <span class="category-main">
+                <span class="category-title">Comics</span>
                 <span class="category-description">
                   Graphic narratives and visual storytelling
                 </span>
+                <span class="category-topics">
+                  Authors <i>·</i> Graphic novels <i>·</i> Visual language
+                </span>
               </span>
 
-              <span class="category-status">
-                Coming soon
+              <span class="category-action">
+                <span class="category-status">Coming soon</span>
               </span>
 
             </div>
@@ -179,9 +225,7 @@
 
       </section>
 
-
-      <!-- EDITORIAL NOTE -->
-      <section class="editorial-section">
+      <section class="editorial-section editorial-note">
 
         <div class="editorial-section-header">
           <span>02 / A note</span>
@@ -189,52 +233,38 @@
         </div>
 
         <div class="content">
-
           <p>
-            The categories above are practical rather than
-            definitive. Different forms of art and knowledge
-            constantly overlap, and the boundaries between
-            them are often less clear than they might appear.
+            These categories are practical rather than definitive. Different forms
+            of art and knowledge constantly overlap, and the boundaries between
+            them are often less clear than they might appear. The archive follows
+            those crossings rather than attempting to resolve them.
           </p>
-
         </div>
 
       </section>
 
     </main>
 
-
-    <!-- FOOTER -->
     <footer class="site-footer">
-
       <span>© 2026 Elia Pilati</span>
-
-      <a href="../../index.html">
-        Back to home ↗
-      </a>
-
+      <a href="../../index.html">Back to home ↗</a>
     </footer>
 
   </div>
 
-
-  <!-- THEME SWITCHING -->
   <script>
     (function () {
       const toggle = document.getElementById("theme-toggle");
-
       if (!toggle) return;
 
       function updateToggle(theme) {
         const isDark = theme === "dark";
 
         toggle.textContent = isDark ? "Day mode" : "Night mode";
-
         toggle.setAttribute(
           "aria-label",
           isDark ? "Switch to light theme" : "Switch to dark theme"
         );
-
         toggle.setAttribute("aria-pressed", String(isDark));
       }
 
