@@ -11,6 +11,32 @@
   <meta name="description"
     content="A personal note on programming, language, education and the ideas behind this website.">
 
+  <meta name="theme-color" content="#f5f3ee">
+
+  <link rel="icon" type="image/png"
+    href="../Immagini/Logo/PNG/Marchio Nero.png">
+
+  <!-- Set the theme before loading the stylesheet. -->
+  <script>
+    (function () {
+      let theme;
+
+      try {
+        theme = localStorage.getItem("theme");
+      } catch (error) {
+        theme = null;
+      }
+
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
   <link rel="stylesheet" href="../styles.css">
 </head>
 
@@ -19,7 +45,6 @@
   <div class="page">
 
     <!-- HEADER -->
-
     <header class="site-header">
 
       <a class="site-name" href="../index.html">
@@ -27,37 +52,69 @@
       </a>
 
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="./about_me.html" aria-current="page">About</a>
-        <a href="../Public/Articles/Articles.html">Articles</a>
-        <a href="../Public/Games/Games.html">Games</a>
+
+        <a href="./about_me.html" aria-current="page">
+          About
+        </a>
+
+        <a href="../Public/Articles/Articles.html">
+          Articles
+        </a>
+
+        <a href="../Public/Games/Games.html">
+          Games
+        </a>
+
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to dark theme"
+          aria-pressed="false">
+          Night mode
+        </button>
+
       </nav>
 
     </header>
 
 
     <!-- MAIN CONTENT -->
-
     <main>
 
-      <p class="page-label">
-        A personal note
-      </p>
+      <!-- PAGE INTRODUCTION -->
+      <section class="home-hero">
 
-      <h1>
-        About me<br>
-        and this site.
-      </h1>
+        <div>
+
+          <p class="home-meta">
+            Notes · Ideas · Personal
+          </p>
+
+          <h1>
+            About me<br>
+            and this site.
+          </h1>
+
+        </div>
+
+        <div class="home-intro">
+          <p>
+            A small introduction to the ideas, experiments
+            and occasional contradictions behind this website.
+          </p>
+        </div>
+
+      </section>
 
 
       <!-- 01: ON THIS WEBSITE -->
+      <section class="editorial-section">
 
-      <section>
-
-        <div class="section-heading">
-          <span class="section-number">01</span>
-          <h2>On this website</h2>
+        <div class="editorial-section-header">
+          <span>01 / On this website</span>
+          <span>A personal experiment</span>
         </div>
-
 
         <figure class="editorial-quote">
 
@@ -72,7 +129,6 @@
           </figcaption>
 
         </figure>
-
 
         <div class="content">
 
@@ -97,46 +153,56 @@
 
 
       <!-- 02: EDUCATION -->
+      <section class="editorial-section">
 
-      <section>
-
-        <div class="section-heading">
-          <span class="section-number">02</span>
-          <h2>Education?</h2>
+        <div class="editorial-section-header">
+          <span>02 / Education?</span>
+          <span>Against institutional learning</span>
         </div>
-
 
         <figure class="editorial-quote">
 
           <blockquote>
 
-            People learn that they acquire more value in the
-            market if they spend more hours in class. They learn
-            to value progressive consumption of curricula.
+            <p>
+              People learn that they acquire more value in the
+              market if they spend more hours in class. They learn
+              to value progressive consumption of curricula.
+            </p>
 
-            They learn that whatever a major institution
-            produces has value, even invisible things such as
-            education or health.
+            <p>
+              They learn that whatever a major institution
+              produces has value, even invisible things such as
+              education or health.
+            </p>
 
-            They learn to value grade advancement,
-            passive submission, and even the standard
-            misbehavior that teachers like to interpret
-            as a sign of creativity.
+            <p>
+              They learn to value grade advancement,
+              passive submission, and even the standard
+              misbehavior that teachers like to interpret
+              as a sign of creativity.
+            </p>
 
-            They learn disciplined competition for the favor
-            of the bureaucrat who presides over their daily
-            sessions, who is called their teacher as long as
-            they are in class and their boss when they go
-            to work.
+            <p>
+              They learn disciplined competition for the favor
+              of the bureaucrat who presides over their daily
+              sessions, who is called their teacher as long as
+              they are in class and their boss when they go
+              to work.
+            </p>
 
-            They learn to define themselves as holders of
-            knowledge stock in the specialty in which they
-            have made investments of their time.
+            <p>
+              They learn to define themselves as holders of
+              knowledge stock in the specialty in which they
+              have made investments of their time.
+            </p>
 
-            They learn to accept their place in society
-            precisely in the class and career corresponding
-            to the level at which they leave school and to
-            the field of their academic specialization.
+            <p>
+              They learn to accept their place in society
+              precisely in the class and career corresponding
+              to the level at which they leave school and to
+              the field of their academic specialization.
+            </p>
 
           </blockquote>
 
@@ -151,12 +217,11 @@
 
 
       <!-- 03: CONTACT -->
+      <section class="editorial-section">
 
-      <section>
-
-        <div class="section-heading">
-          <span class="section-number">03</span>
-          <h2>Contact</h2>
+        <div class="editorial-section-header">
+          <span>03 / Contact</span>
+          <span>Correspondence and collaborations</span>
         </div>
 
         <div class="content">
@@ -166,8 +231,8 @@
           </p>
 
           <p>
-            <a href="mailto:elia.pilati@gmail.com">
-              elia.pilati@gmail.com ↗
+            <a href="mailto:pilati.elia@gmail.com">
+              pilati.elia@gmail.com ↗
             </a>
           </p>
 
@@ -179,7 +244,6 @@
 
 
     <!-- FOOTER -->
-
     <footer class="site-footer">
 
       <span>© 2026 Elia Pilati</span>
@@ -191,6 +255,46 @@
     </footer>
 
   </div>
+
+
+  <!-- THEME SWITCHING -->
+  <script>
+    (function () {
+      const toggle = document.getElementById("theme-toggle");
+
+      if (!toggle) return;
+
+      function updateToggle(theme) {
+        const isDark = theme === "dark";
+
+        toggle.textContent = isDark ? "Day mode" : "Night mode";
+
+        toggle.setAttribute(
+          "aria-label",
+          isDark ? "Switch to light theme" : "Switch to dark theme"
+        );
+
+        toggle.setAttribute("aria-pressed", String(isDark));
+      }
+
+      updateToggle(document.documentElement.dataset.theme);
+
+      toggle.addEventListener("click", function () {
+        const current = document.documentElement.dataset.theme;
+        const next = current === "dark" ? "light" : "dark";
+
+        document.documentElement.dataset.theme = next;
+
+        try {
+          localStorage.setItem("theme", next);
+        } catch (error) {
+          // The theme still works if browser storage is unavailable.
+        }
+
+        updateToggle(next);
+      });
+    })();
+  </script>
 
 </body>
 </html>
