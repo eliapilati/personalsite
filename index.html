@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="UTF-8">
@@ -9,36 +9,320 @@
   <title>Elia Pilati — Personal Website</title>
 
   <meta name="description"
-    content="Personal website of Elia Pilati. Writing, art, research, games and other projects.">
+    content="Elia Pilati — Writing, art and research.">
 
   <meta name="theme-color" content="#f5f3ee">
 
   <link rel="icon" type="image/png"
     href="./Immagini/Logo/PNG/Marchio Nero.png">
 
-  <!-- Set the theme before loading the stylesheet to avoid a flash. -->
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    rel="stylesheet">
+
+  <!-- Set the theme before rendering the page -->
   <script>
     (function () {
-      let theme;
-
       try {
-        theme = localStorage.getItem("theme");
+        const savedTheme = localStorage.getItem("theme");
+
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        } else if (
+          window.matchMedia("(prefers-color-scheme: dark)").matches
+        ) {
+          document.documentElement.dataset.theme = "dark";
+        }
       } catch (error) {
-        theme = null;
+        // The page defaults to light mode.
       }
-
-      if (theme !== "light" && theme !== "dark") {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
-      }
-
-      document.documentElement.dataset.theme = theme;
     })();
   </script>
 
-  <link rel="stylesheet" href="./styles.css">
+  <style>
+    /* ----------------------------------
+       DESIGN SYSTEM
+    ---------------------------------- */
+
+    :root {
+      color-scheme: light;
+
+      --background: #f5f3ee;
+      --text: #24231f;
+      --muted: #77746c;
+      --line: #d8d4ca;
+      --accent: #344b63;
+
+      --serif: "Tinos", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+
+      --background: #202321;
+      --text: #f0eee7;
+      --muted: #a5a69e;
+      --line: #454943;
+      --accent: #a9bbd0;
+    }
+
+
+    /* ----------------------------------
+       GENERAL
+    ---------------------------------- */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family: var(--sans);
+
+      transition:
+        background 0.25s ease,
+        color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      min-height: 100svh;
+      padding: 0 clamp(26px, 7.2vw, 112px);
+
+      display: flex;
+      flex-direction: column;
+    }
+
+
+    /* ----------------------------------
+       HEADER
+    ---------------------------------- */
+
+    .site-header {
+      height: 94px;
+      flex: 0 0 94px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: block;
+      width: 37px;
+      height: 37px;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand .logo-white {
+      display: none;
+    }
+
+    [data-theme="dark"] .brand .logo-black {
+      display: none;
+    }
+
+    [data-theme="dark"] .brand .logo-white {
+      display: block;
+    }
+
+
+    /* Navigation */
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(20px, 3vw, 42px);
+    }
+
+    .site-nav a,
+    .theme-toggle {
+      color: var(--text);
+
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+
+      text-decoration: none;
+    }
+
+    .site-nav a {
+      transition: color 0.2s ease;
+    }
+
+    .site-nav a:hover,
+    .theme-toggle:hover {
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      padding: 10px 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+
+    /* ----------------------------------
+       MAIN INTRODUCTION
+    ---------------------------------- */
+
+    main {
+      flex: 1;
+
+      display: flex;
+      align-items: center;
+
+      padding: 60px 0 90px;
+    }
+
+    .hero {
+      width: min(100%, 1080px);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 34px 5px;
+
+      color: var(--muted);
+
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.5;
+
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 1000px;
+      margin: 0;
+
+      font-family: var(--serif);
+      font-size: clamp(58px, 7.1vw, 96px);
+      font-weight: 400;
+      line-height: 0.98;
+
+      letter-spacing: -0.04em;
+    }
+
+    h1 em {
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+
+    /* ----------------------------------
+       RESPONSIVE
+    ---------------------------------- */
+
+    @media (max-width: 720px) {
+
+      .page {
+        padding: 0 24px;
+      }
+
+      .site-header {
+        height: 76px;
+        flex-basis: 76px;
+      }
+
+      .brand {
+        width: 32px;
+        height: 32px;
+      }
+
+      .site-nav {
+        gap: 14px;
+      }
+
+      .site-nav a,
+      .theme-toggle {
+        font-size: 9px;
+        letter-spacing: 0.07em;
+      }
+
+      main {
+        padding: 65px 0 100px;
+      }
+
+      .hero {
+        width: 100%;
+      }
+
+      h1 {
+        font-size: clamp(52px, 11vw, 78px);
+      }
+
+      .eyebrow {
+        margin: 0 0 26px 2px;
+      }
+    }
+
+    @media (max-width: 380px) {
+
+      .page {
+        padding: 0 18px;
+      }
+
+      .site-nav {
+        gap: 10px;
+      }
+
+      .site-nav a,
+      .theme-toggle {
+        font-size: 8px;
+        letter-spacing: 0.04em;
+      }
+
+      .brand {
+        width: 28px;
+        height: 28px;
+      }
+    }
+
+
+    /* ----------------------------------
+       ACCESSIBILITY
+    ---------------------------------- */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+
+  </style>
 </head>
+
 
 <body>
 
@@ -47,10 +331,23 @@
     <!-- HEADER -->
     <header class="site-header">
 
-      <a class="site-name" href="./index.html">
-        Elia Pilati
+      <!-- Symbol only: no written logo -->
+      <a class="brand" href="./index.html" aria-label="Home">
+
+        <img
+          class="logo-black"
+          src="./Immagini/Logo/PNG/Simbolo Nero.png"
+          alt="">
+
+        <img
+          class="logo-white"
+          src="./Immagini/Logo/PNG/Simbolo Bianco.png"
+          alt="">
+
       </a>
 
+
+      <!-- MAIN NAVIGATION -->
       <nav class="site-nav" aria-label="Main navigation">
 
         <a href="./Portfolio/about_me.html">
@@ -71,7 +368,9 @@
           type="button"
           aria-label="Switch to dark theme"
           aria-pressed="false">
+
           Night mode
+
         </button>
 
       </nav>
@@ -79,116 +378,23 @@
     </header>
 
 
-    <!-- MAIN CONTENT -->
+    <!-- INTRODUCTION -->
     <main>
 
-      <!-- INTRODUCTION -->
-      <section class="home-hero">
+      <section class="hero" aria-label="Introduction">
 
-        <div class="home-heading">
+        <p class="eyebrow">
+          Writing&nbsp; · &nbsp;Art&nbsp; · &nbsp;Research
+        </p>
 
-          <p class="home-meta">
-            Personal journal · Writing · Art · Research
-          </p>
-
-          <h1>
-            There is no rigor outside creativity.
-          </h1>
-
-        </div>
-
-        <div class="home-intro">
-
-          <p>
-            On this site you may find my works and analyses
-            on various topics. All are free to read and use.
-            If <i>tiene alguna pregunta</i>,
-            <a href="mailto:pilati.elia@gmail.com">ask me</a>.
-          </p>
-
-        </div>
-
-      </section>
-
-
-      <!-- CONTENT INDEX -->
-      <section class="editorial-section">
-
-        <div class="editorial-section-header">
-          <span>01 / Writing</span>
-          <span>Texts and reflections</span>
-        </div>
-
-        <ul class="editorial-list">
-
-          <li>
-            <a href="./Public/Articles/Articles.html">
-              <span>Articles</span>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-
-        </ul>
-
-      </section>
-
-
-      <!-- PROJECTS -->
-      <section class="editorial-section">
-
-        <div class="editorial-section-header">
-          <span>02 / Projects</span>
-          <span>Games and experiments</span>
-        </div>
-
-        <ul class="editorial-list">
-
-          <li>
-            <a href="./Public/Games/Games.html">
-              <span>Games</span>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-
-        </ul>
-
-      </section>
-
-
-      <!-- ABOUT -->
-      <section class="editorial-section">
-
-        <div class="editorial-section-header">
-          <span>03 / About</span>
-          <span>Notes on this website</span>
-        </div>
-
-        <ul class="editorial-list">
-
-          <li>
-            <a href="./Portfolio/about_me.html">
-              <span>About me and this site</span>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-
-        </ul>
+        <h1>
+          There is no rigor<br>
+          outside <em>creativity.</em>
+        </h1>
 
       </section>
 
     </main>
-
-
-    <!-- FOOTER -->
-    <footer class="site-footer">
-
-      <span>© 2026 Elia Pilati</span>
-
-      <a href="mailto:pilati.elia@gmail.com">
-        Get in touch
-      </a>
-
-    </footer>
 
   </div>
 
@@ -196,38 +402,55 @@
   <!-- THEME SWITCHING -->
   <script>
     (function () {
+
       const toggle = document.getElementById("theme-toggle");
 
       if (!toggle) return;
 
-      function updateToggle(theme) {
-        const isDark = theme === "dark";
+      function updateToggle() {
 
-        toggle.textContent = isDark ? "Day mode" : "Night mode";
+        const isDark =
+          document.documentElement.dataset.theme === "dark";
+
+        toggle.textContent = isDark
+          ? "Day mode"
+          : "Night mode";
+
         toggle.setAttribute(
           "aria-label",
-          isDark ? "Switch to light theme" : "Switch to dark theme"
+          isDark
+            ? "Switch to light theme"
+            : "Switch to dark theme"
         );
-        toggle.setAttribute("aria-pressed", String(isDark));
+
+        toggle.setAttribute(
+          "aria-pressed",
+          String(isDark)
+        );
       }
 
-      const currentTheme = document.documentElement.dataset.theme;
-      updateToggle(currentTheme);
+      updateToggle();
 
       toggle.addEventListener("click", function () {
-        const current = document.documentElement.dataset.theme;
-        const next = current === "dark" ? "light" : "dark";
 
-        document.documentElement.dataset.theme = next;
+        const currentTheme =
+          document.documentElement.dataset.theme;
+
+        const nextTheme =
+          currentTheme === "dark" ? "light" : "dark";
+
+        document.documentElement.dataset.theme = nextTheme;
 
         try {
-          localStorage.setItem("theme", next);
+          localStorage.setItem("theme", nextTheme);
         } catch (error) {
-          // The theme still works if browser storage is unavailable.
+          // Theme switching still works without local storage.
         }
 
-        updateToggle(next);
+        updateToggle();
+
       });
+
     })();
   </script>
 
