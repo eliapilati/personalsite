@@ -330,3 +330,11 @@ p {
     transition: none !important;
   }
 }
+.intro {
+  max-width: 560px;
+  margin-top: 30px;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  line-height: 1.55;
+}
