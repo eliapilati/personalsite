@@ -1,39 +1,338 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Literature section</title>
-  <link rel="stylesheet" href="/styles.css"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<style>
-</style>
+
+  <title>Literature — Elia Pilati</title>
+
+  <meta name="description"
+    content="Academic publications and public outreach articles on literature by Elia Pilati.">
+
+  <meta name="theme-color" content="#f5f3ee">
+
+  <link rel="icon" type="image/png"
+    href="../../Immagini/Logo/PNG/Marchio Nero.png">
+
+  <!-- Set the theme before loading the stylesheet. -->
+  <script>
+    (function () {
+      let theme;
+
+      try {
+        theme = localStorage.getItem("theme");
+      } catch (error) {
+        theme = null;
+      }
+
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../../styles.css">
 </head>
-<body class="gradient-background">
-<h1>Literature</h1>
-<h2>Academic publications</h2>
-  <ul><li><a href="https://buponline.com/prodotto/astrazioni-stenografiche-iii/">Storia, memoria e conoscenza: la raccolta Nach den Satiren di Durs Grünbein e l’indagine del
-    Wissende, Astrazioni stenografiche, vol. III, Bologna University Press, Bologna 2024.</a></li>
-    <li><a href="http://tlio.ovi.cnr.it/TLIO/">TLIO</a> entries:
-      <ol><li><a href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050255.htm">attondare v.</a></li>
-        <li><a href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050318.htm">rifocare v.</a></li>
-        <li><a href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050319.htm">rifocato agg.</a></li>
-        <li><a href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050320.htm">rifogare v.</a></li>
-        <li><a href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050340.htm">sopraesposto agg.</a></li>
-      </ol>
-        </li>
-  </ul>
-<h2>Public outreach articles</h2>
-  <ul>  
-        <li><a href="https://www.treccani.it/magazine/chiasmo/lettere_e_arti/Paura/Vivian_Lamarque_Pilati_Paura.html">Depressione e poesia. Il signore degli speventati di Vivian Lamarque, «il Chiasmo», Treccani 2022.</a></li>
-        <li><a href="https://www.treccani.it/magazine/chiasmo/lettere_e_arti/Tema_libero/CBS_Pilati_Prosainprosa.html">Prosa in Prosa. Una sfida critica, «il Chiasmo», Treccani 2022.</a></li>
- </ul>
+
+<body>
+
+  <div class="page">
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+      <a class="site-name" href="../../index.html">
+        Elia Pilati
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+
+        <a href="../../Portfolio/about_me.html">
+          About
+        </a>
+
+        <a href="./Articles.html" aria-current="page">
+          Articles
+        </a>
+
+        <a href="../Games/Games.html">
+          Games
+        </a>
+
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to dark theme"
+          aria-pressed="false">
+          Night mode
+        </button>
+
+      </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+      <!-- PAGE INTRODUCTION -->
+      <section class="home-hero">
+
+        <div>
+
+          <p class="home-meta">
+            Articles · Literature · Publications
+          </p>
+
+          <h1>
+            Literature.
+          </h1>
+
+        </div>
+
+        <div class="home-intro">
+
+          <p>
+            Academic research and public writing on literature,
+            poetry and literary criticism.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- ACADEMIC PUBLICATIONS -->
+      <section class="editorial-section">
+
+        <div class="editorial-section-header">
+          <span>01 / Academic publications</span>
+          <span>Research and scholarship</span>
+        </div>
+
+        <ul class="editorial-list">
+
+          <li>
+            <a
+              href="https://buponline.com/prodotto/astrazioni-stenografiche-iii/"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              <span>
+                Storia, memoria e conoscenza: la raccolta
+                <i>Nach den Satiren</i> di Durs Grünbein e
+                l’indagine del Wissende
+
+                <span class="category-description">
+                  In <i>Astrazioni stenografiche</i>, vol. III,
+                  Bologna University Press, Bologna, 2024
+                </span>
+              </span>
+
+              <span class="arrow" aria-hidden="true">↗</span>
+
+            </a>
+          </li>
+
+        </ul>
+
+
+        <!-- TLIO -->
+        <div class="publication-subsection">
+
+          <p class="eyebrow">
+            Lexicographical contributions
+          </p>
+
+          <p class="publication-intro">
+            Entries in the <i>Tesoro della Lingua Italiana
+            delle Origini</i> (TLIO).
+          </p>
+
+          <ul class="editorial-list">
+
+            <li>
+              <a
+                href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050255.htm"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                <span><i>attondare</i> v.</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050318.htm"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                <span><i>rifocare</i> v.</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050319.htm"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                <span><i>rifocato</i> agg.</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050320.htm"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                <span><i>rifogare</i> v.</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050340.htm"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                <span><i>sopraesposto</i> agg.</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+
+              </a>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </section>
+
+
+      <!-- PUBLIC OUTREACH -->
+      <section class="editorial-section">
+
+        <div class="editorial-section-header">
+          <span>02 / Public outreach</span>
+          <span>Essays and cultural journalism</span>
+        </div>
+
+        <ul class="editorial-list">
+
+          <li>
+            <a
+              href="https://www.treccani.it/magazine/chiasmo/lettere_e_arti/Paura/Vivian_Lamarque_Pilati_Paura.html"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              <span>
+                Depressione e poesia. Il signore degli spaventati
+                di Vivian Lamarque
+
+                <span class="category-description">
+                  «il Chiasmo», Treccani, 2022
+                </span>
+              </span>
+
+              <span class="arrow" aria-hidden="true">↗</span>
+
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="https://www.treccani.it/magazine/chiasmo/lettere_e_arti/Tema_libero/CBS_Pilati_Prosainprosa.html"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              <span>
+                Prosa in Prosa. Una sfida critica
+
+                <span class="category-description">
+                  «il Chiasmo», Treccani, 2022
+                </span>
+              </span>
+
+              <span class="arrow" aria-hidden="true">↗</span>
+
+            </a>
+          </li>
+
+        </ul>
+
+      </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+      <span>© 2026 Elia Pilati</span>
+
+      <a href="./Articles.html">
+        Back to Articles ↗
+      </a>
+
+    </footer>
+
+  </div>
+
+
+  <!-- THEME SWITCHING -->
+  <script>
+    (function () {
+      const toggle = document.getElementById("theme-toggle");
+
+      if (!toggle) return;
+
+      function updateToggle(theme) {
+        const isDark = theme === "dark";
+
+        toggle.textContent = isDark ? "Day mode" : "Night mode";
+
+        toggle.setAttribute(
+          "aria-label",
+          isDark ? "Switch to light theme" : "Switch to dark theme"
+        );
+
+        toggle.setAttribute("aria-pressed", String(isDark));
+      }
+
+      updateToggle(document.documentElement.dataset.theme);
+
+      toggle.addEventListener("click", function () {
+        const current = document.documentElement.dataset.theme;
+        const next = current === "dark" ? "light" : "dark";
+
+        document.documentElement.dataset.theme = next;
+
+        try {
+          localStorage.setItem("theme", next);
+        } catch (error) {
+          // The theme still works if browser storage is unavailable.
+        }
+
+        updateToggle(next);
+      });
+    })();
+  </script>
+
 </body>
-    <foot>
-      <div class="divlogo">
-    <a href="/index.html"><img class="imglogo" src="/Immagini/Logo/PNG/Marchio_bluw.png" alt="back to home"/></a>
-      </div>
-    </foot>
 </html>
