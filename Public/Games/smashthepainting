@@ -1,0 +1,824 @@
+<!doctype html>
+<html><head><meta charset="utf8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script type='text/javascript' nonce='LmO6Y2/xDRJba7BjwveLkg==' src='https://ce555a67-3d14-49e1-95e1-e17aae5d2573.frame.claudeusercontent.com/1kaRA9_ByT1TUOlVKkXbQuuewX0J66Bsq9P2xd3oCBTTl1jwInDJS-YARQwJ3bfcvNiyqWZfV3yUwkM1QVDzlbu9_rk0hHZ6HcsjtHzlwQnLWXP2TH9AVTNmr3ehKjMh4cvQrLNH2efTCeh5WrCE0_rqC3_mLfQMUqHimEZxfae1O4ttwOe1OfKT6-f7-Bf79RUG2eIqpeqGH-AjUwZfyGcgrU4ML-euGVTMYIoQqYHRd00dbPQYoSijR30yyc4UKRD8AtV4-dUF5Gq4yfLp8IfnignchVRnD3ngzUondcmU5PdOhLEaN9emDdK-xxoGqQYcb9hNH_zHyuWqsVYStmTrd0gzAtbN4gP0qrj-uB_1PFnTknSRX8Wcfrpl8lEQYSGlHFQT9lhC7AtPpG8vp9xFYIuoNb3J0cgCxwKHORGEOvwAq2rGcjrF-80fMuPxTSWwCd_TPDF581HeJwm4d_I2zcfBgDSg3OSMgTUZTYiOi4ODdQ4Ezhrv9G25uZLYaU4Yc_UDVzrB2qFYbHSDfnJzFchCACqRQszVB0IQ7q1FdinOUyITwUTXLZD_cE2ip06kH4pCDZCtk1ouhdMRYHiAYhyqiU_GESi37km_sara1reWr6yzgo5azZzg44C53FuMunCXJw_8ZUxXAQrJ-jlVYxaS4ax_asm4FzqTUNgSrknn8wnC-iONXyGoxboaoglnFWJYmQvq4hAAQDatiA'></script></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Smash The Painting!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+  /* Layout: one spotlit frame on a plum-charcoal gallery wall, a brass placard
+     beneath it, and a tally etched into the wainscoting above. */
+  :root{
+    --wall: #241f29;
+    --wall-deep: #18141b;
+    --ink: #f2ebe0;
+    --muted: #a99c93;
+    --gold: #c9a24a;
+    --gold-dim: #8a6d2e;
+    --mat: #e9e2d2;
+    --mat-shadow: #c9bfa8;
+    --velvet: #6b1f2a;
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:var(--wall-deep);
+    color:var(--ink);
+    font-family:'Space Mono', ui-monospace, monospace;
+    overflow-x:hidden;
+  }
+
+  .gallery{
+    min-height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 28%, rgba(255,230,180,.08), transparent 70%),
+      linear-gradient(180deg, var(--wall) 0%, var(--wall) 70%, var(--wall-deep) 100%);
+    padding-block: 2.5rem 2rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .wainscot{
+    position:fixed; left:0; right:0; bottom:0; height:10vh; min-height:70px;
+    background:linear-gradient(180deg, transparent, rgba(0,0,0,.35));
+    pointer-events:none;
+  }
+
+  .tally{
+    display:flex;
+    align-items:baseline;
+    gap:.6em;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:.72rem;
+    color:var(--muted);
+    border-bottom:1px solid rgba(201,162,74,.25);
+    padding-bottom:.6em;
+    margin-bottom:2.2rem;
+  }
+  .tally-num{
+    font-size:1.05rem;
+    color:var(--gold);
+    font-weight:700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stage{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:1rem;
+  }
+
+  .frame{
+    --pad: clamp(10px, 2.4vw, 18px);
+    position:relative;
+    padding:var(--pad);
+    border-radius:3px;
+    background:
+      linear-gradient(155deg, #e8c879 0%, var(--gold) 18%, var(--gold-dim) 50%, #5f481c 78%, #3c2d10 100%);
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,.4),
+      0 2px 0 rgba(255,255,255,.15) inset,
+      0 30px 60px -15px rgba(0,0,0,.65),
+      0 0 120px -20px rgba(255,214,140,.18);
+    transition:box-shadow .2s ease;
+  }
+
+  .mat{
+    position:relative;
+    width:min(70vw, 400px);
+    aspect-ratio: 4 / 5;
+    background:var(--mat);
+    padding:clamp(10px, 2.6vw, 20px);
+    box-shadow: 0 0 0 1px var(--mat-shadow) inset, 0 4px 14px rgba(0,0,0,.4) inset;
+    transition:transform .15s ease;
+    overflow:visible;
+  }
+
+  canvas#paintingCanvas{
+    display:block;
+    width:100%;
+    height:100%;
+    box-shadow: 0 1px 3px rgba(0,0,0,.4);
+  }
+
+  .shardLayer{
+    position:absolute;
+    inset: clamp(10px, 2.6vw, 20px);
+    overflow:visible;
+    pointer-events:none;
+  }
+  .shard{
+    position:absolute;
+    background-repeat:no-repeat;
+    will-change: transform, opacity;
+    transition: transform 1.05s cubic-bezier(.55,0,.85,.4), opacity 1s linear;
+    transition-delay: var(--d, 0s);
+  }
+  .shardLayer.go .shard{
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(var(--sc, 1));
+    opacity:0;
+  }
+
+  .flash{
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 50% 45%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%);
+    opacity:0;
+    pointer-events:none;
+  }
+  .flash.hit{ animation: flashPulse .45s ease-out; }
+  @keyframes flashPulse{
+    0%{opacity:.85}
+    100%{opacity:0}
+  }
+
+  .hint{
+    font-size:.68rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--muted);
+    opacity:1;
+    transition:opacity .6s ease;
+    height:1.2em;
+  }
+  .hint.gone{ opacity:0; }
+
+  .stageRow{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(1.2rem, 4vw, 2.6rem);
+    flex-wrap:wrap;
+  }
+
+  .frame.drag-over{
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,.4),
+      0 2px 0 rgba(255,255,255,.15) inset,
+      0 30px 60px -15px rgba(0,0,0,.65),
+      0 0 0 4px var(--ink),
+      0 0 140px -10px rgba(255,214,140,.35);
+  }
+
+  .toolbench{
+    display:flex;
+    flex-direction:row;
+    gap:1.1rem;
+    padding:.9rem;
+    border-radius:4px;
+    background:linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.3));
+    box-shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 10px 24px -12px rgba(0,0,0,.6);
+  }
+  @media (min-width: 640px){
+    .toolbench{ flex-direction:column; }
+  }
+
+  .tool{
+    appearance:none;
+    border:1px solid var(--gold-dim);
+    background:rgba(201,162,74,.08);
+    border-radius:6px;
+    padding:.7rem .6rem .55rem;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:.4rem;
+    cursor:grab;
+    touch-action:none;
+    color:var(--ink);
+    font-family:'Space Mono', monospace;
+    transition:background .2s ease, border-color .2s ease, transform .1s ease;
+  }
+  .tool:hover{ background:rgba(201,162,74,.16); border-color:var(--gold); }
+  .tool:active{ cursor:grabbing; transform:scale(.95); }
+  .tool:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+  .tool svg{ width:26px; height:26px; }
+  .tool span{ font-size:.6rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  #toolPaint svg{ color:var(--velvet); }
+  #toolHammer svg{ color:#9a9aa0; }
+
+  .ghost{
+    position:fixed;
+    top:0; left:0;
+    z-index:9999;
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));
+    opacity:.95;
+    transition:transform .12s ease;
+  }
+  .ghost svg{ width:42px; height:42px; display:block; }
+  .ghost.paint svg{ color:var(--velvet); }
+  .ghost.hammer svg{ color:#c7c7cf; }
+  .ghost.over{ transform:translate(-50%,-50%) rotate(-18deg) scale(1.1); }
+
+  .placard{
+    margin-top:1.8rem;
+    text-align:center;
+    max-width:380px;
+    padding:.9rem 1.4rem;
+    border-top:1px solid var(--gold-dim);
+    border-bottom:1px solid var(--gold-dim);
+    background:linear-gradient(180deg, rgba(201,162,74,.08), transparent);
+  }
+  .placard-title{
+    margin:0 0 .35em;
+    font-family:'Fraunces', Georgia, serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:1.05rem;
+    color:var(--ink);
+    text-wrap:balance;
+  }
+  .placard-meta{
+    margin:0;
+    font-size:.66rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .shard{ transition-duration:.01s !important; }
+  }
+</style>
+
+<div class="gallery">
+  <div class="wainscot"></div>
+  <div class="tally" aria-live="polite">
+    <span>Dipinti distrutti</span>
+    <span class="tally-num" id="tallyNum">0</span>
+  </div>
+
+  <div class="stage">
+    <div class="stageRow">
+      <div class="frame" id="frame">
+        <div class="mat" id="mat">
+          <canvas id="paintingCanvas"></canvas>
+          <div class="shardLayer" id="shardLayer" hidden=""></div>
+          <div class="flash" id="flash"></div>
+        </div>
+      </div>
+
+      <div class="toolbench" aria-label="Attrezzi">
+        <button type="button" class="tool" id="toolPaint" aria-label="Secchio di vernice: trascinalo sul quadro per imbrattarlo, o premi Invio per lanciarlo">
+          <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M6 9h12l-1.4 9.2A2 2 0 0 1 14.6 20H9.4a2 2 0 0 1-2-1.8L6 9z"/>
+            <path d="M5 9c0-2.8 3.1-5 7-5s7 2.2 7 5" fill="none"/>
+            <path d="M8.5 9V6.6M15.5 9V6.6" stroke-linecap="round"/>
+          </svg>
+          <span>Vernice</span>
+        </button>
+        <button type="button" class="tool" id="toolHammer" aria-label="Martello: trascinalo sul quadro per sfondarlo, o premi Invio per colpire">
+          <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="3.5" y="5.5" width="7" height="5" rx="1" transform="rotate(-40 7 8)"/>
+            <path d="M9.5 10.5L19 20"/>
+          </svg>
+          <span>Martello</span>
+        </button>
+      </div>
+    </div>
+    <p class="hint" id="hint">Trascina il secchio o il martello sul quadro</p>
+  </div>
+
+  <div class="placard">
+    <p class="placard-title" id="placardTitle">—</p>
+    <p class="placard-meta" id="placardMeta">—</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var canvas = document.getElementById('paintingCanvas');
+  var ctx = canvas.getContext('2d');
+  var mat = document.getElementById('mat');
+  var frame = document.getElementById('frame');
+  var shardLayer = document.getElementById('shardLayer');
+  var flash = document.getElementById('flash');
+  var hint = document.getElementById('hint');
+  var tallyNum = document.getElementById('tallyNum');
+  var placardTitle = document.getElementById('placardTitle');
+  var placardMeta = document.getElementById('placardMeta');
+
+  var W = 640, H = 800;
+  canvas.width = W; canvas.height = H;
+
+  var isAnimating = false;
+  var tally = 0;
+  var hintShown = true;
+
+  try {
+    var saved = localStorage.getItem('smash-the-painting-tally');
+    if (saved) tally = parseInt(saved, 10) || 0;
+  } catch (e) {}
+  tallyNum.textContent = tally;
+
+  function rand(min, max){ return min + Math.random() * (max - min); }
+  function randInt(min, max){ return Math.floor(rand(min, max + 1)); }
+  function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function hsl(h, s, l, a){
+    a = (a === undefined) ? 1 : a;
+    return 'hsla(' + (h % 360) + ',' + s + '%,' + l + '%,' + a + ')';
+  }
+
+  function makePalette(){
+    var base = rand(0, 360);
+    var scheme = pick(['analogous', 'complementary', 'triad', 'mono']);
+    var hues;
+    if (scheme === 'analogous') hues = [base, base + 28, base + 56, base - 24];
+    else if (scheme === 'complementary') hues = [base, base + 180, base + 24, base + 204];
+    else if (scheme === 'triad') hues = [base, base + 120, base + 240, base + 60];
+    else hues = [base, base, base, base + 8];
+    var bgL = rand(10, 22);
+    var bg = hsl(hues[0], rand(25, 55), bgL);
+    var cols = [];
+    for (var i = 0; i < hues.length; i++){
+      cols.push(hsl(hues[i], rand(35, 75), rand(35, 70)));
+    }
+    return { bg: bg, colors: cols };
+  }
+
+  function drawColorField(p){
+    ctx.fillStyle = p.bg;
+    ctx.fillRect(0, 0, W, H);
+    var bands = randInt(3, 5);
+    var y = 0;
+    for (var i = 0; i < bands; i++){
+      var h = H / bands + rand(-H * .08, H * .08);
+      var c = pick(p.colors);
+      ctx.save();
+      ctx.globalAlpha = rand(.55, .9);
+      var grad = ctx.createLinearGradient(0, y, 0, y + h);
+      grad.addColorStop(0, c);
+      grad.addColorStop(1, p.bg);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, y - 10, W, h + 20);
+      ctx.restore();
+      y += h;
+    }
+    // a soft horizon smear
+    ctx.save();
+    ctx.globalAlpha = .18;
+    ctx.fillStyle = pick(p.colors);
+    ctx.fillRect(0, H * rand(.3, .7), W, rand(2, 10));
+    ctx.restore();
+  }
+
+  function drawGeometric(p){
+    ctx.fillStyle = p.bg;
+    ctx.fillRect(0, 0, W, H);
+    var n = randInt(7, 13);
+    for (var i = 0; i < n; i++){
+      var shape = pick(['rect', 'circle', 'triangle']);
+      var c = pick(p.colors);
+      ctx.save();
+      ctx.globalAlpha = rand(.5, .95);
+      ctx.fillStyle = c;
+      var x = rand(0, W), y = rand(0, H);
+      var s = rand(W * .08, W * .42);
+      if (shape === 'rect'){
+        ctx.translate(x, y);
+        ctx.rotate(rand(-0.3, 0.3));
+        ctx.fillRect(-s/2, -s/2, s, s * rand(.3, 1.2));
+      } else if (shape === 'circle'){
+        ctx.beginPath();
+        ctx.arc(x, y, s/2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(x, y - s/2);
+        ctx.lineTo(x + s/2, y + s/2);
+        ctx.lineTo(x - s/2, y + s/2);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    // thin ink lines
+    var lines = randInt(2, 5);
+    for (var j = 0; j < lines; j++){
+      ctx.save();
+      ctx.strokeStyle = hsl(0, 0, rand(5, 20), rand(.4, .7));
+      ctx.lineWidth = rand(1, 3);
+      ctx.beginPath();
+      ctx.moveTo(rand(0, W), rand(0, H));
+      ctx.lineTo(rand(0, W), rand(0, H));
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function drawBrushstrokes(p){
+    ctx.fillStyle = p.bg;
+    ctx.fillRect(0, 0, W, H);
+    var n = randInt(18, 34);
+    for (var i = 0; i < n; i++){
+      var c = pick(p.colors);
+      var x0 = rand(-40, W + 40), y0 = rand(-40, H + 40);
+      var x1 = x0 + rand(-180, 180), y1 = y0 + rand(-180, 180);
+      var cx = (x0 + x1) / 2 + rand(-100, 100);
+      var cy = (y0 + y1) / 2 + rand(-100, 100);
+      ctx.save();
+      ctx.globalAlpha = rand(.35, .8);
+      ctx.strokeStyle = c;
+      ctx.lineCap = 'round';
+      ctx.lineWidth = rand(8, 42);
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.quadraticCurveTo(cx, cy, x1, y1);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function drawConcentric(p){
+    ctx.fillStyle = p.bg;
+    ctx.fillRect(0, 0, W, H);
+    var cx = rand(W * .3, W * .7), cy = rand(H * .3, H * .7);
+    var rings = randInt(10, 18);
+    var r = rand(20, 50);
+    for (var i = 0; i < rings; i++){
+      ctx.save();
+      ctx.globalAlpha = rand(.4, .85);
+      ctx.strokeStyle = pick(p.colors);
+      ctx.lineWidth = rand(6, 26);
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+      r += rand(26, 48);
+    }
+    var rays = randInt(0, 6);
+    for (var j = 0; j < rays; j++){
+      var ang = rand(0, Math.PI * 2);
+      ctx.save();
+      ctx.globalAlpha = rand(.2, .5);
+      ctx.strokeStyle = pick(p.colors);
+      ctx.lineWidth = rand(2, 6);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(ang) * W, cy + Math.sin(ang) * W);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  var styles = [drawColorField, drawGeometric, drawBrushstrokes, drawConcentric];
+
+  var titleAdj = ['Senza titolo', 'Quieto', 'Frantumato', 'Immobile', 'Fluttuante', 'Latente',
+    'Vuoto', 'Luminoso', 'Sbiadito', 'Inquieto', 'Sospeso', 'Interiore', 'Notturno', 'Errante'];
+  var titleNoun = ['Studio', 'Composizione', 'Interno', 'Orizzonte', 'Frammento', 'Variazione',
+    'Figura', 'Silenzio', 'Passaggio', 'Soglia', 'Paesaggio', 'Istante', 'Clima'];
+  var artistFirst = ['Mira', 'Elena', 'Teo', 'Anya', 'Josef', 'Ilse', 'Marco', 'Noor',
+    'Sten', 'Paola', 'Rune', 'Chiara', 'Imre', 'Siv'];
+  var artistLast = ['Voss', 'Lindqvist', 'Abara', 'Ferretti', 'Kowalczyk', 'Hald',
+    'Marchetti', 'Reyes', 'Thorne', 'Castellane', 'Brandt', 'Soravia'];
+
+  function makeLabel(){
+    var title = randInt(0, 10) > 2
+      ? pick(titleAdj) + ' ' + pick(titleNoun).toLowerCase() + ' n. ' + randInt(2, 140)
+      : pick(titleNoun) + ', ' + randInt(1, 12);
+    var artist = pick(artistFirst) + ' ' + pick(artistLast);
+    var year = randInt(1954, 2021);
+    var acc = 'N. inv. ' + randInt(19, 20) + String(randInt(10, 99)) + '.' + randInt(1, 99);
+    return {
+      title: '"' + title + '"',
+      meta: artist + ', ' + year + ' · olio su tela · ' + acc
+    };
+  }
+
+  function paint(){
+    var p = makePalette();
+    var style = pick(styles);
+    style(p);
+    var label = makeLabel();
+    placardTitle.textContent = label.title;
+    placardMeta.textContent = label.meta;
+  }
+
+  function buildShards(dataUrl, rect){
+    shardLayer.innerHTML = '';
+
+    // Jittered point grid -> each cell split into two triangles along a
+    // random diagonal. Shared corner points keep neighbouring shards
+    // seamless at rest, so the break reads as real cracked glass rather
+    // than a tile grid.
+    var big = rect.width >= 260;
+    var cols = big ? 19 : 11;
+    var rows = big ? 24 : 15;
+    var cw = rect.width / cols;
+    var ch = rect.height / rows;
+    var jitter = Math.min(cw, ch) * 0.4;
+
+    var pts = [];
+    for (var r = 0; r <= rows; r++){
+      var row = [];
+      for (var c = 0; c <= cols; c++){
+        var x = c * cw, y = r * ch;
+        if (r > 0 && r < rows && c > 0 && c < cols){
+          x += rand(-jitter, jitter);
+          y += rand(-jitter, jitter);
+        }
+        row.push({ x: x, y: y });
+      }
+      pts.push(row);
+    }
+
+    var cx0 = rect.width / 2, cy0 = rect.height / 2;
+    var frag = document.createDocumentFragment();
+
+    function addTriangle(a, b, c){
+      var minX = Math.min(a.x, b.x, c.x), maxX = Math.max(a.x, b.x, c.x);
+      var minY = Math.min(a.y, b.y, c.y), maxY = Math.max(a.y, b.y, c.y);
+      var w = Math.max(maxX - minX, 1), h = Math.max(maxY - minY, 1);
+      var el = document.createElement('div');
+      el.className = 'shard';
+      el.style.left = minX + 'px';
+      el.style.top = minY + 'px';
+      el.style.width = w + 'px';
+      el.style.height = h + 'px';
+      el.style.backgroundImage = 'url(' + dataUrl + ')';
+      el.style.backgroundSize = rect.width + 'px ' + rect.height + 'px';
+      el.style.backgroundPosition = (-minX) + 'px ' + (-minY) + 'px';
+      var poly = [
+        [((a.x - minX) / w * 100).toFixed(1), ((a.y - minY) / h * 100).toFixed(1)],
+        [((b.x - minX) / w * 100).toFixed(1), ((b.y - minY) / h * 100).toFixed(1)],
+        [((c.x - minX) / w * 100).toFixed(1), ((c.y - minY) / h * 100).toFixed(1)]
+      ];
+      el.style.clipPath = 'polygon(' + poly.map(function(p){ return p[0] + '% ' + p[1] + '%'; }).join(',') + ')';
+
+      var mx = (a.x + b.x + c.x) / 3, my = (a.y + b.y + c.y) / 3;
+      var vx = mx - cx0, vy = my - cy0;
+      var vlen = Math.max(Math.hypot(vx, vy), 1);
+      var outward = rand(90, 260);
+      var dx = (vx / vlen) * outward + rand(-30, 30);
+      var dy = (vy / vlen) * outward * 0.5 + rand(140, 420);
+      var rot = rand(-320, 320);
+      var sc = rand(0.85, 1.15);
+      var delay = Math.min(my / rect.height, 1) * 0.1 + rand(0, 0.1);
+
+      el.style.setProperty('--dx', dx.toFixed(1) + 'px');
+      el.style.setProperty('--dy', dy.toFixed(1) + 'px');
+      el.style.setProperty('--rot', rot.toFixed(1) + 'deg');
+      el.style.setProperty('--sc', sc.toFixed(2));
+      el.style.setProperty('--d', delay.toFixed(2) + 's');
+      frag.appendChild(el);
+    }
+
+    for (var rr = 0; rr < rows; rr++){
+      for (var cc = 0; cc < cols; cc++){
+        var p00 = pts[rr][cc], p10 = pts[rr][cc + 1];
+        var p01 = pts[rr + 1][cc], p11 = pts[rr + 1][cc + 1];
+        if (Math.random() < 0.5){
+          addTriangle(p00, p10, p11);
+          addTriangle(p00, p11, p01);
+        } else {
+          addTriangle(p00, p10, p01);
+          addTriangle(p10, p11, p01);
+        }
+      }
+    }
+    shardLayer.appendChild(frag);
+  }
+
+  var audioCtx = null;
+  function noiseBurst(dur, filterType, freq, gainPeak){
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      var sr = audioCtx.sampleRate;
+      var buf = audioCtx.createBuffer(1, sr * dur, sr);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < data.length; i++){
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 2.2);
+      }
+      var src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      var filt = audioCtx.createBiquadFilter();
+      filt.type = filterType;
+      filt.frequency.value = freq;
+      var gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(gainPeak, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      src.connect(filt);
+      filt.connect(gain);
+      gain.connect(audioCtx.destination);
+      src.start();
+    } catch (e) {}
+  }
+  function playSmash(){ noiseBurst(0.35, 'highpass', 900, 0.5); }
+  function playSplat(){ noiseBurst(0.22, 'lowpass', 650, 0.45); }
+
+  var paintColors = ['#b23126', '#1f3a6e', '#e3b23c', '#1f4d2e', '#5a2a63',
+    '#1b1b1b', '#ece4d3', '#c4651f'];
+
+  function throwPaintAt(cx, cy){
+    if (isAnimating) return;
+    if (hintShown){ hintShown = false; hint.classList.add('gone'); }
+
+    var color = pick(paintColors);
+
+    ctx.save();
+    var blobs = randInt(6, 10);
+    for (var i = 0; i < blobs; i++){
+      var bx = cx + rand(-70, 70), by = cy + rand(-60, 60);
+      var r = rand(10, 48);
+      ctx.globalAlpha = rand(.8, .97);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.ellipse(bx, by, r, r * rand(.55, 1.1), rand(0, Math.PI * 2), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // drips running down from the splash
+    var drips = randInt(4, 8);
+    for (var d = 0; d < drips; d++){
+      var sx = cx + rand(-60, 60);
+      var sy = cy + rand(0, 45);
+      var len = rand(50, 240);
+      var steps = 10;
+      var w0 = rand(5, 13);
+      var wob = rand(-10, 10);
+      ctx.fillStyle = color;
+      for (var s = 0; s < steps; s++){
+        var t = s / steps;
+        var yy = sy + len * t;
+        var xx = sx + Math.sin(t * Math.PI) * wob;
+        var ww = w0 * (1 - t * 0.8);
+        ctx.globalAlpha = 0.9 - t * 0.3;
+        ctx.beginPath();
+        ctx.ellipse(xx, yy, ww / 2, len / steps * 0.9, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    // fine spatter flung outward
+    var dots = randInt(14, 26);
+    for (var j = 0; j < dots; j++){
+      var ang = rand(0, Math.PI * 2);
+      var dist = rand(40, 190);
+      var dxp = cx + Math.cos(ang) * dist;
+      var dyp = cy + Math.sin(ang) * dist * 0.7;
+      ctx.globalAlpha = rand(.4, .85);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(dxp, dyp, rand(1.5, 5), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // a wet gloss highlight
+    ctx.globalAlpha = .18;
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.ellipse(cx - 12, cy - 14, 22, 12, -0.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    flash.classList.remove('hit');
+    void flash.offsetWidth;
+    flash.classList.add('hit');
+    playSplat();
+  }
+
+  function smash(){
+    if (isAnimating) return;
+    isAnimating = true;
+    if (hintShown){ hintShown = false; hint.classList.add('gone'); }
+
+    var rect = { width: mat.clientWidth - parseFloat(getComputedStyle(mat).paddingLeft) * 2,
+                 height: mat.clientHeight - parseFloat(getComputedStyle(mat).paddingTop) * 2 };
+    var dataUrl = canvas.toDataURL();
+
+    buildShards(dataUrl, rect);
+    canvas.style.visibility = 'hidden';
+    shardLayer.hidden = false;
+    flash.classList.remove('hit');
+    void flash.offsetWidth;
+    flash.classList.add('hit');
+    playSmash();
+
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        shardLayer.classList.add('go');
+      });
+    });
+
+    window.setTimeout(function(){
+      shardLayer.classList.remove('go');
+      shardLayer.hidden = true;
+      shardLayer.innerHTML = '';
+      canvas.style.visibility = 'visible';
+      paint();
+      tally += 1;
+      tallyNum.textContent = tally;
+      try { localStorage.setItem('smash-the-painting-tally', String(tally)); } catch (e) {}
+      isAnimating = false;
+    }, 1350);
+  }
+
+  var toolPaint = document.getElementById('toolPaint');
+  var toolHammer = document.getElementById('toolHammer');
+
+  var ghostEl = null;
+  function ghostSvg(kind){
+    return kind === 'paint'
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 9h12l-1.4 9.2A2 2 0 0 1 14.6 20H9.4a2 2 0 0 1-2-1.8L6 9z"/><path d="M5 9c0-2.8 3.1-5 7-5s7 2.2 7 5"/><path d="M8.5 9V6.6M15.5 9V6.6" stroke-linecap="round"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3.5" y="5.5" width="7" height="5" rx="1" transform="rotate(-40 7 8)"/><path d="M9.5 10.5L19 20"/></svg>';
+  }
+
+  function makeGhost(kind, x, y){
+    ghostEl = document.createElement('div');
+    ghostEl.className = 'ghost ' + kind;
+    ghostEl.innerHTML = ghostSvg(kind);
+    ghostEl.style.left = x + 'px';
+    ghostEl.style.top = y + 'px';
+    document.body.appendChild(ghostEl);
+  }
+  function moveGhost(x, y, over){
+    if (!ghostEl) return;
+    ghostEl.style.left = x + 'px';
+    ghostEl.style.top = y + 'px';
+    ghostEl.classList.toggle('over', !!over);
+  }
+  function removeGhost(){
+    if (ghostEl){ ghostEl.remove(); ghostEl = null; }
+  }
+
+  function pointInRect(x, y, r){
+    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  }
+
+  function useTool(kind, clientX, clientY){
+    if (kind === 'hammer'){ smash(); return; }
+    if (clientX == null){
+      throwPaintAt(rand(W * .3, W * .7), rand(H * .2, H * .6));
+      return;
+    }
+    var matRect = mat.getBoundingClientRect();
+    var lx = Math.min(Math.max((clientX - matRect.left) / matRect.width, 0), 1);
+    var ly = Math.min(Math.max((clientY - matRect.top) / matRect.height, 0), 1);
+    throwPaintAt(lx * W, ly * H);
+  }
+
+  var drag = null;
+  var suppressNextClick = false;
+
+  function attachToolDrag(el, kind){
+    el.addEventListener('pointerdown', function(e){
+      if (e.button !== undefined && e.button !== 0) return;
+      drag = { kind: kind, moved: false, startX: e.clientX, startY: e.clientY };
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      makeGhost(kind, e.clientX, e.clientY);
+      e.preventDefault();
+    });
+    el.addEventListener('pointermove', function(e){
+      if (!drag) return;
+      if (Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > 6) drag.moved = true;
+      var over = pointInRect(e.clientX, e.clientY, frame.getBoundingClientRect());
+      moveGhost(e.clientX, e.clientY, over);
+      frame.classList.toggle('drag-over', over);
+    });
+    function finish(e, commit){
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      removeGhost();
+      frame.classList.remove('drag-over');
+      if (commit && d.moved){
+        suppressNextClick = true;
+        var over = pointInRect(e.clientX, e.clientY, frame.getBoundingClientRect());
+        if (over) useTool(d.kind, e.clientX, e.clientY);
+      }
+    }
+    el.addEventListener('pointerup', function(e){ finish(e, true); });
+    el.addEventListener('pointercancel', function(e){ finish(e, false); });
+
+    el.addEventListener('click', function(){
+      if (suppressNextClick){ suppressNextClick = false; return; }
+      useTool(kind, null, null);
+    });
+  }
+
+  attachToolDrag(toolPaint, 'paint');
+  attachToolDrag(toolHammer, 'hammer');
+
+  function start(){
+    paint();
+  }
+
+  if (window.claude && window.claude.hot){
+    window.claude.hot.ready ? window.claude.hot.ready(start) : start();
+  } else {
+    start();
+  }
+})();
+</script>
+
+</body>
+</html>
