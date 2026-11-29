@@ -9,10 +9,33 @@
   <title>Elia Pilati — Personal Website</title>
 
   <meta name="description"
-    content="Personal website of Elia Pilati. Articles, games, research and other projects.">
+    content="Personal website of Elia Pilati. Writing, art, research, games and other projects.">
+
+  <meta name="theme-color" content="#f5f3ee">
 
   <link rel="icon" type="image/png"
     href="./Immagini/Logo/PNG/Marchio Nero.png">
+
+  <!-- Set the theme before loading the stylesheet to avoid a flash. -->
+  <script>
+    (function () {
+      let theme;
+
+      try {
+        theme = localStorage.getItem("theme");
+      } catch (error) {
+        theme = null;
+      }
+
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
 
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -21,6 +44,7 @@
 
   <div class="page">
 
+    <!-- HEADER -->
     <header class="site-header">
 
       <a class="site-name" href="./index.html">
@@ -28,39 +52,56 @@
       </a>
 
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="./Portfolio/about_me.html">About</a>
-        <a href="./Public/Articles/Articles.html">Articles</a>
-        <a href="./Public/Games/Games.html">Games</a>
+
+        <a href="./Portfolio/about_me.html">
+          About
+        </a>
+
+        <a href="./Public/Articles/Articles.html">
+          Articles
+        </a>
+
+        <a href="./Public/Games/Games.html">
+          Games
+        </a>
+
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to dark theme"
+          aria-pressed="false">
+          Night mode
+        </button>
+
       </nav>
 
     </header>
 
+
+    <!-- MAIN CONTENT -->
     <main>
 
-      <section class="hero">
+      <!-- INTRODUCTION -->
+      <section class="home-hero">
 
-        <div class="hero-logo">
-          <a href="./Portfolio/about_me.html">
-            <img
-              class="logo"
-              src="./Immagini/Logo/PNG/Marchio Nero.png"
-              alt="Elia Pilati">
-          </a>
-        </div>
+        <div class="home-heading">
 
-        <div class="hero-content">
-
-          <p class="eyebrow">
-            Writing · Art · Research
+          <p class="home-meta">
+            Personal journal · Writing · Art · Research
           </p>
 
           <h1>
             There is no rigor outside creativity.
           </h1>
 
+        </div>
+
+        <div class="home-intro">
+
           <p>
             On this site you may find my works and analyses
-            on various topics. All are free to be read and used.
+            on various topics. All are free to read and use.
             If <i>tiene alguna pregunta</i>,
             <a href="mailto:pilati.elia@gmail.com">ask me</a>.
           </p>
@@ -69,11 +110,13 @@
 
       </section>
 
-      <section>
 
-        <div class="section-heading">
-          <span class="section-number">01</span>
-          <h2>Explore</h2>
+      <!-- CONTENT INDEX -->
+      <section class="editorial-section">
+
+        <div class="editorial-section-header">
+          <span>01 / Writing</span>
+          <span>Texts and reflections</span>
         </div>
 
         <ul class="editorial-list">
@@ -81,21 +124,51 @@
           <li>
             <a href="./Public/Articles/Articles.html">
               <span>Articles</span>
-              <span class="arrow">↗</span>
+              <span class="arrow" aria-hidden="true">↗</span>
             </a>
           </li>
+
+        </ul>
+
+      </section>
+
+
+      <!-- PROJECTS -->
+      <section class="editorial-section">
+
+        <div class="editorial-section-header">
+          <span>02 / Projects</span>
+          <span>Games and experiments</span>
+        </div>
+
+        <ul class="editorial-list">
 
           <li>
             <a href="./Public/Games/Games.html">
               <span>Games</span>
-              <span class="arrow">↗</span>
+              <span class="arrow" aria-hidden="true">↗</span>
             </a>
           </li>
 
+        </ul>
+
+      </section>
+
+
+      <!-- ABOUT -->
+      <section class="editorial-section">
+
+        <div class="editorial-section-header">
+          <span>03 / About</span>
+          <span>Notes on this website</span>
+        </div>
+
+        <ul class="editorial-list">
+
           <li>
             <a href="./Portfolio/about_me.html">
-              <span>About me</span>
-              <span class="arrow">↗</span>
+              <span>About me and this site</span>
+              <span class="arrow" aria-hidden="true">↗</span>
             </a>
           </li>
 
@@ -105,15 +178,58 @@
 
     </main>
 
+
+    <!-- FOOTER -->
     <footer class="site-footer">
+
       <span>© 2026 Elia Pilati</span>
-      <a href="mailto:elia.pilati@gmail.com">Get in touch</a>
+
+      <a href="mailto:pilati.elia@gmail.com">
+        Get in touch
+      </a>
+
     </footer>
 
   </div>
 
+
+  <!-- THEME SWITCHING -->
+  <script>
+    (function () {
+      const toggle = document.getElementById("theme-toggle");
+
+      if (!toggle) return;
+
+      function updateToggle(theme) {
+        const isDark = theme === "dark";
+
+        toggle.textContent = isDark ? "Day mode" : "Night mode";
+        toggle.setAttribute(
+          "aria-label",
+          isDark ? "Switch to light theme" : "Switch to dark theme"
+        );
+        toggle.setAttribute("aria-pressed", String(isDark));
+      }
+
+      const currentTheme = document.documentElement.dataset.theme;
+      updateToggle(currentTheme);
+
+      toggle.addEventListener("click", function () {
+        const current = document.documentElement.dataset.theme;
+        const next = current === "dark" ? "light" : "dark";
+
+        document.documentElement.dataset.theme = next;
+
+        try {
+          localStorage.setItem("theme", next);
+        } catch (error) {
+          // The theme still works if browser storage is unavailable.
+        }
+
+        updateToggle(next);
+      });
+    })();
+  </script>
+
 </body>
-</html>
-  </div>
-  </foot>
 </html>
