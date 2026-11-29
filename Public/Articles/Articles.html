@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,7 +9,33 @@
   <title>Articles — Elia Pilati</title>
 
   <meta name="description"
-    content="Articles on literature, art and comics by Elia Pilati.">
+    content="Articles and research by Elia Pilati on literature, art and comics.">
+
+  <meta name="theme-color" content="#f5f3ee">
+
+  <link rel="icon" type="image/png"
+    href="../../Immagini/Logo/PNG/Marchio Nero.png">
+
+  <!-- Set the theme before loading the stylesheet. -->
+  <script>
+    (function () {
+      let theme;
+
+      try {
+        theme = localStorage.getItem("theme");
+      } catch (error) {
+        theme = null;
+      }
+
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
 
   <link rel="stylesheet" href="../../styles.css">
 </head>
@@ -17,6 +44,7 @@
 
   <div class="page">
 
+    <!-- HEADER -->
     <header class="site-header">
 
       <a class="site-name" href="../../index.html">
@@ -24,61 +52,210 @@
       </a>
 
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="../../Portfolio/about_me.html">About</a>
-        <a href="./Articles.html" aria-current="page">Articles</a>
-        <a href="../Games/Games.html">Games</a>
+
+        <a href="../../Portfolio/about_me.html">
+          About
+        </a>
+
+        <a href="./Articles.html" aria-current="page">
+          Articles
+        </a>
+
+        <a href="../Games/Games.html">
+          Games
+        </a>
+
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to dark theme"
+          aria-pressed="false">
+          Night mode
+        </button>
+
       </nav>
 
     </header>
 
+
+    <!-- MAIN CONTENT -->
     <main>
 
-      <p class="page-label">Writing and research</p>
+      <!-- PAGE INTRODUCTION -->
+      <section class="home-hero">
 
-      <h1>Articles</h1>
+        <div>
 
-      <section>
+          <p class="home-meta">
+            Writing · Research · Critical essays
+          </p>
 
-        <div class="section-heading">
-          <span class="section-number">01</span>
-          <h2>Subjects</h2>
+          <h1>
+            Articles.
+          </h1>
+
         </div>
+
+        <div class="home-intro">
+
+          <p>
+            Writings and reflections on different forms
+            of cultural expression. Literature, art and comics:
+            subjects approached without disciplinary boundaries.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- SUBJECTS -->
+      <section class="editorial-section">
+
+        <div class="editorial-section-header">
+          <span>01 / Subjects</span>
+          <span>Browse by category</span>
+        </div>
+
 
         <ul class="editorial-list">
 
+          <!-- LITERATURE -->
           <li>
             <a href="./Literature.html">
-              <span>Literature</span>
-              <span class="arrow">↗</span>
+
+              <span>
+                Literature
+                <span class="category-description">
+                  Poetry, prose and literary criticism
+                </span>
+              </span>
+
+              <span class="arrow" aria-hidden="true">↗</span>
+
             </a>
           </li>
 
+
+          <!-- ART -->
           <li>
-            <a href="#">
-              <span>Art</span>
-              <span class="arrow">↗</span>
-            </a>
+            <div class="category-entry">
+
+              <span>
+                Art
+                <span class="category-description">
+                  Art history, exhibitions and visual culture
+                </span>
+              </span>
+
+              <span class="category-status">
+                Coming soon
+              </span>
+
+            </div>
           </li>
 
+
+          <!-- COMICS -->
           <li>
-            <a href="#">
-              <span>Comics</span>
-              <span class="arrow">↗</span>
-            </a>
+            <div class="category-entry">
+
+              <span>
+                Comics
+                <span class="category-description">
+                  Graphic narratives and visual storytelling
+                </span>
+              </span>
+
+              <span class="category-status">
+                Coming soon
+              </span>
+
+            </div>
           </li>
 
         </ul>
 
       </section>
 
+
+      <!-- EDITORIAL NOTE -->
+      <section class="editorial-section">
+
+        <div class="editorial-section-header">
+          <span>02 / A note</span>
+          <span>On disciplines</span>
+        </div>
+
+        <div class="content">
+
+          <p>
+            The categories above are practical rather than
+            definitive. Different forms of art and knowledge
+            constantly overlap, and the boundaries between
+            them are often less clear than they might appear.
+          </p>
+
+        </div>
+
+      </section>
+
     </main>
 
+
+    <!-- FOOTER -->
     <footer class="site-footer">
+
       <span>© 2026 Elia Pilati</span>
-      <a href="../../index.html">Back to home ↗</a>
+
+      <a href="../../index.html">
+        Back to home ↗
+      </a>
+
     </footer>
 
   </div>
+
+
+  <!-- THEME SWITCHING -->
+  <script>
+    (function () {
+      const toggle = document.getElementById("theme-toggle");
+
+      if (!toggle) return;
+
+      function updateToggle(theme) {
+        const isDark = theme === "dark";
+
+        toggle.textContent = isDark ? "Day mode" : "Night mode";
+
+        toggle.setAttribute(
+          "aria-label",
+          isDark ? "Switch to light theme" : "Switch to dark theme"
+        );
+
+        toggle.setAttribute("aria-pressed", String(isDark));
+      }
+
+      updateToggle(document.documentElement.dataset.theme);
+
+      toggle.addEventListener("click", function () {
+        const current = document.documentElement.dataset.theme;
+        const next = current === "dark" ? "light" : "dark";
+
+        document.documentElement.dataset.theme = next;
+
+        try {
+          localStorage.setItem("theme", next);
+        } catch (error) {
+          // The theme still works if browser storage is unavailable.
+        }
+
+        updateToggle(next);
+      });
+    })();
+  </script>
 
 </body>
 </html>
