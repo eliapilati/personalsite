@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -36,6 +35,135 @@
       color: var(--accent);
     }
 
+    /* ---------------------------------------------------------
+       MAGAZINE GRID
+       Mirrors the layout of a journal index page: a clean
+       multi-column grid of entries, each with a title, a small
+       byline, a short excerpt, and a date/footer line. Built
+       entirely on the site's existing tokens (--accent, --muted,
+       --serif, --sans) so light/dark theming and the palette
+       carry over unchanged.
+    --------------------------------------------------------- */
+
+    .magazine-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 48px;
+      row-gap: 44px;
+      margin-top: 8px;
+    }
+
+    .magazine-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .magazine-card-title {
+      display: block;
+      margin-bottom: 10px;
+      color: inherit;
+      font-family: var(--serif);
+      font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+      font-weight: 600;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+
+    .magazine-card-title:hover {
+      color: var(--accent);
+    }
+
+    .magazine-card-byline {
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .magazine-card-byline a {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .magazine-card-byline a:hover {
+      color: var(--accent);
+    }
+
+    .magazine-card-excerpt {
+      margin-bottom: 18px;
+      color: inherit;
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .magazine-card-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.76rem;
+    }
+
+    .magazine-card-footer .arrow {
+      font-size: 0.9rem;
+    }
+
+    .magazine-card-footer a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .magazine-card-footer a:hover {
+      color: var(--accent);
+    }
+
+    /* Lexicographical entries: a compact row of small cards
+       rather than the full magazine layout, since each entry
+       is a single headword rather than a piece of writing. */
+
+    .lexical-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      column-gap: 24px;
+      row-gap: 24px;
+    }
+
+    .lexical-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+    }
+
+    .lexical-card a {
+      color: inherit;
+      text-decoration: none;
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-style: italic;
+    }
+
+    .lexical-card a:hover {
+      color: var(--accent);
+    }
+
+    .lexical-card .grammatical-label {
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+    }
+
     .publication-subsection {
       margin-top: 55px;
     }
@@ -46,43 +174,23 @@
 
     .publication-intro {
       max-width: 650px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
       color: var(--muted);
       font-family: var(--serif);
       font-size: 1.2rem;
       line-height: 1.6;
     }
 
-    .publication-list a > span:first-child {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
+    @media (max-width: 900px) {
+      .magazine-grid {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 36px;
+        row-gap: 38px;
+      }
 
-    .publication-title {
-      font-family: var(--serif);
-      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
-      line-height: 1.35;
-    }
-
-    .publication-meta {
-      color: var(--muted);
-      font-family: var(--sans);
-      font-size: 0.76rem;
-      line-height: 1.55;
-    }
-
-    .lexical-list a > span:first-child {
-      font-family: var(--serif);
-      font-size: 1.35rem;
-    }
-
-    .lexical-list .grammatical-label {
-      margin-left: 7px;
-      color: var(--muted);
-      font-family: var(--sans);
-      font-size: 0.7rem;
-      letter-spacing: 0.04em;
+      .lexical-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     @media (max-width: 700px) {
@@ -90,12 +198,17 @@
         margin-top: 42px;
       }
 
-      .publication-title {
-        font-size: 1.25rem;
-      }
-
       .publication-intro {
         font-size: 1.1rem;
+      }
+
+      .magazine-grid {
+        grid-template-columns: 1fr;
+        row-gap: 34px;
+      }
+
+      .lexical-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
   </style>
@@ -165,33 +278,40 @@
           <span>Research and scholarship</span>
         </div>
 
-        <ul class="editorial-list publication-list">
+        <div class="magazine-grid">
 
-          <li>
+          <article class="magazine-card">
             <a
+              class="magazine-card-title"
               href="https://buponline.com/prodotto/astrazioni-stenografiche-iii/"
               target="_blank"
               rel="noopener noreferrer">
-
-              <span>
-                <span class="publication-title">
-                  Storia, memoria e conoscenza: la raccolta
-                  <i>Nach den Satiren</i> di Durs Grünbein e
-                  l’indagine del Wissende
-                </span>
-
-                <span class="publication-meta">
-                  In <i>Astrazioni stenografiche</i>, vol. III,
-                  Bologna University Press, Bologna, 2024
-                </span>
-              </span>
-
-              <span class="arrow" aria-hidden="true">↗</span>
-
+              Storia, memoria e conoscenza: la raccolta
+              <i>Nach den Satiren</i> di Durs Grünbein e
+              l’indagine del Wissende
             </a>
-          </li>
 
-        </ul>
+            <p class="magazine-card-byline">
+              by Elia Pilati, essay, Bologna University Press 2024
+            </p>
+
+            <p class="magazine-card-excerpt">
+              In <i>Astrazioni stenografiche</i>, vol. III,
+              Bologna University Press, Bologna, 2024.
+            </p>
+
+            <div class="magazine-card-footer">
+              <span>2024</span>
+              <a
+                href="https://buponline.com/prodotto/astrazioni-stenografiche-iii/"
+                target="_blank"
+                rel="noopener noreferrer">
+                Read <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+        </div>
 
 
         <!-- LEXICOGRAPHICAL CONTRIBUTIONS -->
@@ -206,49 +326,39 @@
             delle Origini</i> (TLIO).
           </p>
 
-          <ul class="editorial-list lexical-list">
+          <div class="lexical-grid">
 
-            <li>
+            <div class="lexical-card">
               <a href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050255.htm"
-                target="_blank" rel="noopener noreferrer">
-                <span><i>attondare</i><span class="grammatical-label">v.</span></span>
-                <span class="arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
+                target="_blank" rel="noopener noreferrer">attondare</a>
+              <span class="grammatical-label">v.</span>
+            </div>
 
-            <li>
+            <div class="lexical-card">
               <a href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050318.htm"
-                target="_blank" rel="noopener noreferrer">
-                <span><i>rifocare</i><span class="grammatical-label">v.</span></span>
-                <span class="arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
+                target="_blank" rel="noopener noreferrer">rifocare</a>
+              <span class="grammatical-label">v.</span>
+            </div>
 
-            <li>
+            <div class="lexical-card">
               <a href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050319.htm"
-                target="_blank" rel="noopener noreferrer">
-                <span><i>rifocato</i><span class="grammatical-label">agg.</span></span>
-                <span class="arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
+                target="_blank" rel="noopener noreferrer">rifocato</a>
+              <span class="grammatical-label">agg.</span>
+            </div>
 
-            <li>
+            <div class="lexical-card">
               <a href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050320.htm"
-                target="_blank" rel="noopener noreferrer">
-                <span><i>rifogare</i><span class="grammatical-label">v.</span></span>
-                <span class="arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
+                target="_blank" rel="noopener noreferrer">rifogare</a>
+              <span class="grammatical-label">v.</span>
+            </div>
 
-            <li>
+            <div class="lexical-card">
               <a href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050340.htm"
-                target="_blank" rel="noopener noreferrer">
-                <span><i>sopraesposto</i><span class="grammatical-label">agg.</span></span>
-                <span class="arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
+                target="_blank" rel="noopener noreferrer">sopraesposto</a>
+              <span class="grammatical-label">agg.</span>
+            </div>
 
-          </ul>
+          </div>
 
         </div>
 
@@ -263,52 +373,58 @@
           <span>Essays and cultural journalism</span>
         </div>
 
-        <ul class="editorial-list publication-list">
+        <div class="magazine-grid">
 
-          <li>
+          <article class="magazine-card">
             <a
+              class="magazine-card-title"
               href="https://www.treccani.it/magazine/chiasmo/lettere_e_arti/Paura/Vivian_Lamarque_Pilati_Paura.html"
               target="_blank"
               rel="noopener noreferrer">
-
-              <span>
-                <span class="publication-title">
-                  Depressione e poesia. Il signore degli spaventati
-                  di Vivian Lamarque
-                </span>
-
-                <span class="publication-meta">
-                  «il Chiasmo», Treccani, 2022
-                </span>
-              </span>
-
-              <span class="arrow" aria-hidden="true">↗</span>
-
+              Depressione e poesia. Il signore degli spaventati
+              di Vivian Lamarque
             </a>
-          </li>
 
-          <li>
+            <p class="magazine-card-byline">
+              by Elia Pilati, essay, «il Chiasmo» 2022
+            </p>
+
+            <div class="magazine-card-footer">
+              <span>2022</span>
+              <a
+                href="https://www.treccani.it/magazine/chiasmo/lettere_e_arti/Paura/Vivian_Lamarque_Pilati_Paura.html"
+                target="_blank"
+                rel="noopener noreferrer">
+                Read <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="magazine-card">
             <a
+              class="magazine-card-title"
               href="https://www.treccani.it/magazine/chiasmo/lettere_e_arti/Tema_libero/CBS_Pilati_Prosainprosa.html"
               target="_blank"
               rel="noopener noreferrer">
-
-              <span>
-                <span class="publication-title">
-                  Prosa in Prosa. Una sfida critica
-                </span>
-
-                <span class="publication-meta">
-                  «il Chiasmo», Treccani, 2022
-                </span>
-              </span>
-
-              <span class="arrow" aria-hidden="true">↗</span>
-
+              Prosa in Prosa. Una sfida critica
             </a>
-          </li>
 
-        </ul>
+            <p class="magazine-card-byline">
+              by Elia Pilati, essay, «il Chiasmo» 2022
+            </p>
+
+            <div class="magazine-card-footer">
+              <span>2022</span>
+              <a
+                href="https://www.treccani.it/magazine/chiasmo/lettere_e_arti/Tema_libero/CBS_Pilati_Prosainprosa.html"
+                target="_blank"
+                rel="noopener noreferrer">
+                Read <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+        </div>
 
       </section>
 
