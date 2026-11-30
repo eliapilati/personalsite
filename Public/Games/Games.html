@@ -16,7 +16,6 @@
   <link rel="icon" type="image/png"
     href="../../Immagini/Logo/PNG/Marchio Nero.png">
 
-  <!-- Set the theme before loading the stylesheet. -->
   <script>
     (function () {
       let theme;
@@ -38,13 +37,378 @@
   </script>
 
   <link rel="stylesheet" href="../../styles.css">
+
+  <style>
+    /* ----------------------------------
+       GAMES PAGE
+    ---------------------------------- */
+
+    .games-hero {
+      display: grid;
+      grid-template-columns: 1fr 0.8fr;
+      align-items: end;
+      gap: 60px;
+      padding: 100px 0 90px;
+    }
+
+    .games-hero .home-meta {
+      margin-bottom: 22px;
+    }
+
+    .games-hero h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(5rem, 11vw, 9rem);
+      font-weight: 400;
+      line-height: 0.85;
+      letter-spacing: -0.065em;
+    }
+
+    .games-intro {
+      max-width: 390px;
+      padding-bottom: 8px;
+    }
+
+    .games-intro p {
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      line-height: 1.55;
+    }
+
+
+    /* ----------------------------------
+       CATEGORY SECTIONS
+    ---------------------------------- */
+
+    .games-section {
+      padding: 54px 0 65px;
+      border-top: 1px solid var(--line);
+    }
+
+    .games-section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .games-section-heading h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    .games-section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+
+    /* ----------------------------------
+       COMIC PANELS
+    ---------------------------------- */
+
+    .comic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .comic-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 310px;
+      overflow: hidden;
+      padding: 27px 29px 24px;
+      border: 1.5px solid var(--text);
+      border-radius: 3px 8px 4px 7px;
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      transition:
+        transform 220ms ease,
+        background 220ms ease;
+    }
+
+    .comic-panel:nth-child(2n) {
+      border-radius: 8px 3px 7px 4px;
+    }
+
+    .comic-panel:hover {
+      transform: translateY(-4px) rotate(-0.3deg);
+      background: var(--surface-hover);
+    }
+
+    .comic-panel-content {
+      position: relative;
+      z-index: 2;
+      max-width: 65%;
+    }
+
+    .comic-panel h3 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .comic-panel p {
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.83rem;
+      line-height: 1.6;
+    }
+
+    .comic-panel-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 35px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+    }
+
+    .comic-panel-bottom .arrow {
+      font-size: 1rem;
+    }
+
+    .comic-panel-art {
+      position: absolute;
+      right: 12px;
+      bottom: 40px;
+      width: 43%;
+      max-width: 210px;
+      height: auto;
+      color: var(--text);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .comic-panel-art svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .comic-panel-art .ink {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .comic-panel-art .solid {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    .comic-panel-art .paper {
+      fill: var(--surface);
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+
+
+    /* ----------------------------------
+       SINGLE BOARD GAME
+    ---------------------------------- */
+
+    .board-panel {
+      min-height: 350px;
+      background: var(--surface);
+    }
+
+    .board-panel .comic-panel-art {
+      width: 44%;
+      max-width: 250px;
+      right: 28px;
+      bottom: 45px;
+    }
+
+
+    /* ----------------------------------
+       PLAYGROUND
+    ---------------------------------- */
+
+    .playground-panel {
+      min-height: 270px;
+      grid-column: 1 / -1;
+    }
+
+    .playground-panel .comic-panel-content {
+      max-width: 55%;
+    }
+
+    .playground-panel .comic-panel-art {
+      width: 32%;
+      max-width: 190px;
+      right: 9%;
+      bottom: 30px;
+    }
+
+    .coming-soon {
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+
+    /* ----------------------------------
+       HALFTONE DETAILS
+    ---------------------------------- */
+
+    .comic-dots {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 120px;
+      height: 110px;
+      opacity: 0.15;
+      background-image: radial-gradient(
+        currentColor 1px,
+        transparent 1.5px
+      );
+      background-size: 8px 8px;
+      mask-image: linear-gradient(
+        135deg,
+        black,
+        transparent 80%
+      );
+      pointer-events: none;
+    }
+
+    .comic-panel::after {
+      content: "";
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 8px;
+      height: 8px;
+      border: 1px solid var(--text);
+      border-radius: 50%;
+      opacity: 0.55;
+    }
+
+
+    /* ----------------------------------
+       RESPONSIVE
+    ---------------------------------- */
+
+    @media (max-width: 800px) {
+      .games-hero {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 75px 0 65px;
+      }
+
+      .games-intro {
+        max-width: 520px;
+      }
+
+      .games-hero h1 {
+        font-size: clamp(5rem, 17vw, 8rem);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .comic-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .comic-panel {
+        min-height: 290px;
+        padding: 23px;
+      }
+
+      .board-panel {
+        min-height: 320px;
+      }
+
+      .playground-panel {
+        grid-column: auto;
+        min-height: 290px;
+      }
+
+      .playground-panel .comic-panel-content {
+        max-width: 70%;
+      }
+
+      .playground-panel .comic-panel-art {
+        width: 42%;
+        right: 3%;
+      }
+
+      .games-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .comic-panel-art {
+        width: 42%;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .comic-panel-content {
+        max-width: 72%;
+      }
+
+      .comic-panel h3 {
+        font-size: 1.8rem;
+      }
+
+      .comic-panel-art {
+        width: 40%;
+        right: 5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .comic-panel {
+        transition: none;
+      }
+
+      .comic-panel:hover {
+        transform: none;
+      }
+    }
+  </style>
+
 </head>
+
 
 <body>
 
   <div class="page">
 
     <!-- HEADER -->
+
     <header class="site-header">
 
       <a class="site-name" href="../../index.html">
@@ -79,30 +443,27 @@
     </header>
 
 
-    <!-- MAIN CONTENT -->
     <main>
 
-      <!-- PAGE INTRODUCTION -->
-      <section class="home-hero">
+      <!-- INTRODUCTION -->
+
+      <section class="games-hero">
 
         <div>
 
           <p class="home-meta">
-            Play · Experiments · Projects
+            Experiments · Projects
           </p>
 
-          <h1>
-            Games.
-          </h1>
+          <h1>Games</h1>
 
         </div>
 
-        <div class="home-intro">
+        <div class="games-intro">
 
           <p>
             Games, interactive experiments and personal challenges.
-            A space for testing ideas, exploring rules and
-            occasionally taking things less seriously.
+            A space for testing ideas, exploring rules and taking things less seriously.
           </p>
 
         </div>
@@ -110,116 +471,401 @@
       </section>
 
 
-      <!-- BOARDGAMES -->
-      <section class="editorial-section">
+      <!-- BOARD GAMES -->
 
-        <div class="editorial-section-header">
-          <span>01 / Boardgames</span>
-          <span>Games and design</span>
+      <section class="games-section">
+
+        <div class="games-section-heading">
+
+          <h2>Board Games</h2>
+
+          <p>Games and design</p>
+
         </div>
 
-        <ul class="editorial-list">
 
-          <li>
-            <a
-              href="https://boardgamegeek.com/boardgame/437197/ciucioi"
-              target="_blank"
-              rel="noopener noreferrer">
+        <div class="comic-grid">
 
-              <span>
-                Ciucioi
+          <a
+            class="comic-panel board-panel"
+            href="https://boardgamegeek.com/boardgame/437197/ciucioi"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ciucioi — Board game project">
 
-                <span class="category-description">
-                  Board game project
-                </span>
-              </span>
+            <div class="comic-dots"></div>
 
-              <span class="arrow" aria-hidden="true">↗</span>
+            <div class="comic-panel-content">
 
-            </a>
-          </li>
+              <h3>Ciucioi</h3>
 
-        </ul>
-
-      </section>
-
-
-      <!-- INTERACTIVE -->
-      <section class="editorial-section">
-
-        <div class="editorial-section-header">
-          <span>02 / Interactive</span>
-          <span>Digital experiments</span>
-        </div>
-
-        <ul class="editorial-list">
-
-          <li>
-            <a href="./smashthepainting.html">
-
-              <span>
-                Smash the Painting
-
-                <span class="category-description">
-                  An interactive experiment
-                </span>
-              </span>
-
-              <span class="arrow" aria-hidden="true">↗</span>
-
-            </a>
-          </li>
-
-        </ul>
-
-      </section>
-
-
-      <!-- PERSONAL CHALLENGES -->
-      <section class="editorial-section">
-
-        <div class="editorial-section-header">
-          <span>03 / Personal challenges</span>
-          <span>Experiments and self-imposed rules</span>
-        </div>
-
-        <ul class="editorial-list">
-
-          <li>
-            <a href="./artgallery.html">
-
-              <span>
-                Art Gallery
-
-                <span class="category-description">
-                  A personal challenge
-                </span>
-              </span>
-
-              <span class="arrow" aria-hidden="true">↗</span>
-
-            </a>
-          </li>
-
-          <li>
-            <div class="category-entry">
-
-              <span>
-                Exhibitions projects
-
-                <span class="category-description">
-                  Ideas and exhibition experiments
-                </span>
-              </span>
-
-              <span class="category-status">
-                In preparation
-              </span>
+              <p>
+                A board game project
+              </p>
 
             </div>
-          </li>
 
-        </ul>
+
+            <!-- ORIGINAL DICE ILLUSTRATION -->
+
+            <div class="comic-panel-art">
+
+              <svg viewBox="0 0 220 190" role="img"
+                aria-label="Hand-drawn illustration of dice">
+
+                <g class="ink">
+
+                  <path d="M22 124 L91 102 L153 126 L83 151 Z"/>
+                  <path d="M22 124 L22 151 L83 179 L83 151"/>
+                  <path d="M83 151 L153 126 L153 154 L83 179"/>
+
+                  <path d="M90 41 L148 22 L198 47 L140 68 Z"/>
+                  <path d="M90 41 L90 91 L140 117 L140 68"/>
+                  <path d="M140 68 L198 47 L198 96 L140 117"/>
+
+                  <path d="M40 89 L64 81"/>
+                  <path d="M48 99 L70 92"/>
+
+                  <path d="M112 51 L121 55"/>
+                  <path d="M161 44 L169 48"/>
+                  <path d="M140 91 L149 87"/>
+                  <path d="M167 79 L176 75"/>
+
+                </g>
+
+                <g class="solid">
+                  <circle cx="49" cy="133" r="3"/>
+                  <circle cx="75" cy="124" r="3"/>
+                  <circle cx="75" cy="161" r="3"/>
+                  <circle cx="118" cy="137" r="3"/>
+                  <circle cx="105" cy="66" r="3"/>
+                  <circle cx="130" cy="54" r="3"/>
+                  <circle cx="163" cy="60" r="3"/>
+                  <circle cx="151" cy="98" r="3"/>
+                  <circle cx="179" cy="87" r="3"/>
+                </g>
+
+                <path class="ink" d="M18 45 Q9 34 19 27"/>
+                <path class="ink" d="M28 34 Q33 22 43 23"/>
+
+              </svg>
+
+            </div>
+
+
+            <div class="comic-panel-bottom">
+
+              <span>Board game project</span>
+
+              <span class="arrow" aria-hidden="true">↗</span>
+
+            </div>
+
+          </a>
+
+        </div>
+
+      </section>
+
+
+      <!-- DIGITAL GAMES -->
+
+      <section class="games-section">
+
+        <div class="games-section-heading">
+
+          <h2>Digital Games</h2>
+
+          <p>Interactive experiments</p>
+
+        </div>
+
+
+        <div class="comic-grid">
+
+
+          <!-- SMASH THE PAINTING -->
+
+          <a
+            class="comic-panel"
+            href="./smashthepainting.html">
+
+            <div class="comic-dots"></div>
+
+            <div class="comic-panel-content">
+
+              <h3>Smash the Painting</h3>
+
+              <p>
+                An interactive experiment
+              </p>
+
+            </div>
+
+
+            <!-- ORIGINAL COMIC ILLUSTRATION -->
+
+            <div class="comic-panel-art">
+
+              <svg viewBox="0 0 220 190" role="img"
+                aria-label="A playful hand-drawn figure and a painting">
+
+                <g class="ink">
+
+                  <!-- Painting -->
+
+                  <path d="M117 24 L193 24 L193 111 L117 111 Z"/>
+                  <path d="M125 32 L185 32 L185 103 L125 103 Z"/>
+
+                  <path d="M131 84 Q146 44 159 73 T181 51"/>
+                  <path d="M131 94 Q151 72 177 89"/>
+
+                  <!-- Character -->
+
+                  <path d="M25 145 Q23 118 39 106 Q55 94 72 110"/>
+                  <path d="M31 143 L22 166"/>
+                  <path d="M66 141 L76 164"/>
+
+                  <path d="M39 106 Q27 89 40 74 Q53 59 69 72 Q82 85 72 105 Q60 120 39 106 Z"/>
+
+                  <!-- Face -->
+
+                  <path d="M44 87 L45 88"/>
+                  <path d="M63 87 L64 88"/>
+                  <path d="M48 98 Q56 105 65 96"/>
+
+                  <!-- Arm -->
+
+                  <path d="M69 118 Q91 104 105 88"/>
+                  <path d="M105 88 L111 78"/>
+                  <path d="M105 88 L116 91"/>
+
+                  <!-- Motion -->
+
+                  <path d="M89 53 L101 45"/>
+                  <path d="M94 64 L108 61"/>
+                  <path d="M82 42 L88 30"/>
+
+                  <!-- Feet -->
+
+                  <path d="M17 166 Q29 160 39 166"/>
+                  <path d="M67 165 Q80 158 89 166"/>
+
+                </g>
+
+                <g class="solid">
+                  <circle cx="45" cy="87" r="2.3"/>
+                  <circle cx="64" cy="87" r="2.3"/>
+                </g>
+
+              </svg>
+
+            </div>
+
+
+            <div class="comic-panel-bottom">
+
+              <span>Interactive experiment</span>
+
+              <span class="arrow" aria-hidden="true">↗</span>
+
+            </div>
+
+          </a>
+
+
+          <!-- ART GALLERY -->
+
+          <a
+            class="comic-panel"
+            href="./artgallery.html">
+
+            <div class="comic-dots"></div>
+
+            <div class="comic-panel-content">
+
+              <h3>Art Gallery</h3>
+
+              <p>
+                A personal challenge
+              </p>
+
+            </div>
+
+
+            <!-- ORIGINAL GALLERY ILLUSTRATION -->
+
+            <div class="comic-panel-art">
+
+              <svg viewBox="0 0 220 190" role="img"
+                aria-label="A small hand-drawn art gallery">
+
+                <g class="ink">
+
+                  <!-- Gallery wall -->
+
+                  <path d="M21 27 L197 27"/>
+                  <path d="M21 27 L21 155"/>
+                  <path d="M197 27 L197 155"/>
+                  <path d="M21 155 L197 155"/>
+
+                  <!-- Frames -->
+
+                  <rect x="38" y="43" width="54" height="66"/>
+                  <rect x="126" y="43" width="54" height="66"/>
+
+                  <!-- Paintings -->
+
+                  <path d="M46 97 Q55 55 68 75 Q78 91 84 57"/>
+                  <path d="M134 92 Q148 49 160 78 Q168 94 172 59"/>
+
+                  <!-- Visitor -->
+
+                  <path d="M89 147 Q87 124 102 117 Q117 111 128 126 L135 151"/>
+                  <path d="M101 117 Q91 102 103 91 Q117 81 126 95 Q135 109 122 119 Q112 126 101 117 Z"/>
+
+                  <path d="M105 103 L106 104"/>
+                  <path d="M120 103 L121 104"/>
+                  <path d="M108 112 Q114 116 120 111"/>
+
+                  <path d="M101 147 L96 164"/>
+                  <path d="M126 146 L134 164"/>
+
+                  <!-- Floor -->
+
+                  <path d="M17 165 L201 165"/>
+
+                </g>
+
+                <g class="solid">
+                  <circle cx="106" cy="103" r="2"/>
+                  <circle cx="121" cy="103" r="2"/>
+                </g>
+
+              </svg>
+
+            </div>
+
+
+            <div class="comic-panel-bottom">
+
+              <span>Personal challenge</span>
+
+              <span class="arrow" aria-hidden="true">↗</span>
+
+            </div>
+
+          </a>
+
+        </div>
+
+      </section>
+
+
+      <!-- PLAYGROUND -->
+
+      <section class="games-section">
+
+        <div class="games-section-heading">
+
+          <h2>Playground</h2>
+
+          <p>Experiments and ideas</p>
+
+        </div>
+
+
+        <div class="comic-grid">
+
+          <div class="comic-panel playground-panel">
+
+            <div class="comic-dots"></div>
+
+            <div class="comic-panel-content">
+
+              <h3>Exhibition projects</h3>
+
+              <p>
+                Ideas and exhibition experiments.
+                A space for projects currently taking shape.
+              </p>
+
+              <p style="margin-top: 22px;">
+                <span class="coming-soon">In preparation</span>
+              </p>
+
+            </div>
+
+
+            <!-- ORIGINAL CHARACTER ILLUSTRATION -->
+
+            <div class="comic-panel-art">
+
+              <svg viewBox="0 0 220 190" role="img"
+                aria-label="A playful hand-drawn character">
+
+                <g class="ink">
+
+                  <!-- Head -->
+
+                  <path d="M75 69 Q65 48 82 32 Q101 15 122 34 Q143 51 129 77 Q115 98 91 89 Q80 84 75 69 Z"/>
+
+                  <!-- Hair -->
+
+                  <path d="M77 56 Q69 35 90 23 Q109 13 126 31"/>
+                  <path d="M87 30 Q80 15 97 16"/>
+                  <path d="M110 27 Q117 13 130 23"/>
+
+                  <!-- Face -->
+
+                  <path d="M91 57 L92 58"/>
+                  <path d="M115 57 L116 58"/>
+                  <path d="M94 72 Q105 80 116 70"/>
+
+                  <!-- Body -->
+
+                  <path d="M79 91 Q62 104 63 139 L142 139 Q143 107 126 91"/>
+                  <path d="M87 95 L103 114 L120 94"/>
+
+                  <!-- Arms -->
+
+                  <path d="M69 105 Q43 98 35 75"/>
+                  <path d="M35 75 L28 67"/>
+                  <path d="M35 75 L44 71"/>
+
+                  <path d="M133 105 Q153 94 161 73"/>
+                  <path d="M161 73 L156 62"/>
+                  <path d="M161 73 L170 69"/>
+
+                  <!-- Legs -->
+
+                  <path d="M82 139 L76 166"/>
+                  <path d="M123 139 L131 166"/>
+
+                  <path d="M65 167 Q78 160 88 168"/>
+                  <path d="M122 168 Q135 160 145 168"/>
+
+                  <!-- Little movement marks -->
+
+                  <path d="M21 39 L32 33"/>
+                  <path d="M18 53 L31 52"/>
+                  <path d="M174 35 L186 29"/>
+                  <path d="M179 49 L191 49"/>
+
+                </g>
+
+                <g class="solid">
+                  <circle cx="92" cy="57" r="2.2"/>
+                  <circle cx="116" cy="57" r="2.2"/>
+                </g>
+
+              </svg>
+
+            </div>
+
+          </div>
+
+        </div>
 
       </section>
 
@@ -227,6 +873,7 @@
 
 
     <!-- FOOTER -->
+
     <footer class="site-footer">
 
       <span>© 2026 Elia Pilati</span>
@@ -241,6 +888,7 @@
 
 
   <!-- THEME SWITCHING -->
+
   <script>
     (function () {
       const toggle = document.getElementById("theme-toggle");
