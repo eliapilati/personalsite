@@ -6,21 +6,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Literature — Elia Pilati</title>
-
-  <meta name="description"
-    content="Academic publications and public outreach articles on literature by Elia Pilati.">
-
+  <title>Articles — Elia Pilati</title>
+  <meta name="description" content="Articles and research by Elia Pilati on literature, art and comics.">
   <meta name="theme-color" content="#f5f3ee">
 
-  <link rel="icon" type="image/png"
-    href="../../Immagini/Logo/PNG/Marchio Nero.png">
+  <link rel="icon" type="image/png" href="../../Immagini/Logo/PNG/Marchio Nero.png">
 
-  <!-- Set the theme before loading the stylesheet. -->
   <script>
     (function () {
       let theme;
-
       try {
         theme = localStorage.getItem("theme");
       } catch (error) {
@@ -28,9 +22,7 @@
       }
 
       if (theme !== "light" && theme !== "dark") {
-        theme = window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
 
       document.documentElement.dataset.theme = theme;
@@ -38,280 +30,241 @@
   </script>
 
   <link rel="stylesheet" href="../../styles.css">
+
+  <style>
+    .accent-period { color: var(--accent); }
+
+    .category-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .category-main {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .category-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+      line-height: 1.05;
+    }
+
+    .category-topics {
+      margin-top: 5px;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      line-height: 1.5;
+      letter-spacing: 0.025em;
+    }
+
+    .category-topics i {
+      padding: 0 5px;
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .category-action {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-shrink: 0;
+    }
+
+    .category-count {
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+    }
+
+    .category-status {
+      white-space: nowrap;
+    }
+
+    .category-link .arrow {
+      color: var(--accent);
+    }
+
+    .editorial-note {
+      padding-bottom: 70px;
+    }
+
+    @media (max-width: 700px) {
+      .category-link { gap: 12px; }
+      .category-title { font-size: 1.9rem; }
+      .category-topics {
+        max-width: 270px;
+        font-size: 0.62rem;
+      }
+      .category-action { gap: 10px; }
+      .category-count { display: none; }
+      .editorial-note { padding-bottom: 45px; }
+    }
+  </style>
 </head>
 
 <body>
 
   <div class="page">
 
-    <!-- HEADER -->
     <header class="site-header">
 
-      <a class="site-name" href="../../index.html">
-        Elia Pilati
+      <a class="brand" href="../../index.html" aria-label="Elia Pilati — Home">
+        <img class="logo-black" src="../../Immagini/Logo/PNG/Marchio Nero.png" alt="">
+        <img class="logo-white" src="../../Immagini/Logo/PNG/Marchio Invertito.png" alt="">
       </a>
 
       <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../Portfolio/about_me.html">About</a>
+        <a href="./Articles.html" aria-current="page">Articles</a>
+        <a href="../Games/Games.html">Games</a>
 
-        <a href="../../Portfolio/about_me.html">
-          About
-        </a>
-
-        <a href="./Articles.html" aria-current="page">
-          Articles
-        </a>
-
-        <a href="../Games/Games.html">
-          Games
-        </a>
-
-        <button
-          class="theme-toggle"
-          id="theme-toggle"
-          type="button"
-          aria-label="Switch to dark theme"
-          aria-pressed="false">
+        <button class="theme-toggle" id="theme-toggle" type="button"
+          aria-label="Switch to dark theme" aria-pressed="false">
           Night mode
         </button>
-
       </nav>
 
     </header>
 
-
-    <!-- MAIN CONTENT -->
     <main>
 
-      <!-- PAGE INTRODUCTION -->
       <section class="home-hero">
 
         <div>
-
-          <p class="home-meta">
-            Articles · Literature · Publications
-          </p>
-
-          <h1>
-            Literature.
-          </h1>
-
+          <p class="home-meta">Writing · Research · Critical essays</p>
+          <h1>Articles<span class="accent-period">.</span></h1>
         </div>
 
         <div class="home-intro">
-
           <p>
-            Academic research and public writing on literature,
-            poetry and literary criticism.
+            Writings and reflections on different forms of cultural expression.
+            Literature, art and comics: subjects approached across disciplinary
+            boundaries, collected here as an evolving archive.
           </p>
-
         </div>
 
       </section>
 
-
-      <!-- ACADEMIC PUBLICATIONS -->
-      <section class="editorial-section">
+      <section class="editorial-section" aria-labelledby="subjects-heading">
 
         <div class="editorial-section-header">
-          <span>01 / Academic publications</span>
-          <span>Research and scholarship</span>
+          <span id="subjects-heading">01 / Subjects</span>
+          <span>Browse the archive</span>
         </div>
 
         <ul class="editorial-list">
 
           <li>
-            <a
-              href="https://buponline.com/prodotto/astrazioni-stenografiche-iii/"
-              target="_blank"
-              rel="noopener noreferrer">
+            <a href="./Literature.html" class="category-link">
 
-              <span>
-                Storia, memoria e conoscenza: la raccolta
-                <i>Nach den Satiren</i> di Durs Grünbein e
-                l’indagine del Wissende
-
+              <span class="category-main">
+                <span class="category-title">Literature</span>
                 <span class="category-description">
-                  In <i>Astrazioni stenografiche</i>, vol. III,
-                  Bologna University Press, Bologna, 2024
+                  Poetry, prose and literary criticism
+                </span>
+                <span class="category-topics">
+                  Academic writing <i>·</i> Essays <i>·</i> Literary notes
                 </span>
               </span>
 
-              <span class="arrow" aria-hidden="true">↗</span>
+              <span class="category-action">
+                <span class="category-count">01</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </span>
 
             </a>
           </li>
 
+          <li>
+            <div class="category-entry category-link">
+
+              <span class="category-main">
+                <span class="category-title">Art</span>
+                <span class="category-description">
+                  Art history, exhibitions and visual culture
+                </span>
+                <span class="category-topics">
+                  Artists <i>·</i> Exhibitions <i>·</i> Critical essays
+                </span>
+              </span>
+
+              <span class="category-action">
+                <span class="category-status">Coming soon</span>
+              </span>
+
+            </div>
+          </li>
+
+          <li>
+            <div class="category-entry category-link">
+
+              <span class="category-main">
+                <span class="category-title">Comics</span>
+                <span class="category-description">
+                  Graphic narratives and visual storytelling
+                </span>
+                <span class="category-topics">
+                  Authors <i>·</i> Graphic novels <i>·</i> Visual language
+                </span>
+              </span>
+
+              <span class="category-action">
+                <span class="category-status">Coming soon</span>
+              </span>
+
+            </div>
+          </li>
+
         </ul>
-
-
-        <!-- TLIO -->
-        <div class="publication-subsection">
-
-          <p class="eyebrow">
-            Lexicographical contributions
-          </p>
-
-          <p class="publication-intro">
-            Entries in the <i>Tesoro della Lingua Italiana
-            delle Origini</i> (TLIO).
-          </p>
-
-          <ul class="editorial-list">
-
-            <li>
-              <a
-                href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050255.htm"
-                target="_blank"
-                rel="noopener noreferrer">
-
-                <span><i>attondare</i> v.</span>
-                <span class="arrow" aria-hidden="true">↗</span>
-
-              </a>
-            </li>
-
-            <li>
-              <a
-                href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050318.htm"
-                target="_blank"
-                rel="noopener noreferrer">
-
-                <span><i>rifocare</i> v.</span>
-                <span class="arrow" aria-hidden="true">↗</span>
-
-              </a>
-            </li>
-
-            <li>
-              <a
-                href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050319.htm"
-                target="_blank"
-                rel="noopener noreferrer">
-
-                <span><i>rifocato</i> agg.</span>
-                <span class="arrow" aria-hidden="true">↗</span>
-
-              </a>
-            </li>
-
-            <li>
-              <a
-                href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050320.htm"
-                target="_blank"
-                rel="noopener noreferrer">
-
-                <span><i>rifogare</i> v.</span>
-                <span class="arrow" aria-hidden="true">↗</span>
-
-              </a>
-            </li>
-
-            <li>
-              <a
-                href="http://tlio.ovi.cnr.it/TLIO/index.php?vox=050340.htm"
-                target="_blank"
-                rel="noopener noreferrer">
-
-                <span><i>sopraesposto</i> agg.</span>
-                <span class="arrow" aria-hidden="true">↗</span>
-
-              </a>
-            </li>
-
-          </ul>
-
-        </div>
 
       </section>
 
-
-      <!-- PUBLIC OUTREACH -->
-      <section class="editorial-section">
+      <section class="editorial-section editorial-note">
 
         <div class="editorial-section-header">
-          <span>02 / Public outreach</span>
-          <span>Essays and cultural journalism</span>
+          <span>02 / A note</span>
+          <span>On disciplines</span>
         </div>
 
-        <ul class="editorial-list">
-
-          <li>
-            <a
-              href="https://www.treccani.it/magazine/chiasmo/lettere_e_arti/Paura/Vivian_Lamarque_Pilati_Paura.html"
-              target="_blank"
-              rel="noopener noreferrer">
-
-              <span>
-                Depressione e poesia. Il signore degli spaventati
-                di Vivian Lamarque
-
-                <span class="category-description">
-                  «il Chiasmo», Treccani, 2022
-                </span>
-              </span>
-
-              <span class="arrow" aria-hidden="true">↗</span>
-
-            </a>
-          </li>
-
-          <li>
-            <a
-              href="https://www.treccani.it/magazine/chiasmo/lettere_e_arti/Tema_libero/CBS_Pilati_Prosainprosa.html"
-              target="_blank"
-              rel="noopener noreferrer">
-
-              <span>
-                Prosa in Prosa. Una sfida critica
-
-                <span class="category-description">
-                  «il Chiasmo», Treccani, 2022
-                </span>
-              </span>
-
-              <span class="arrow" aria-hidden="true">↗</span>
-
-            </a>
-          </li>
-
-        </ul>
+        <div class="content">
+          <p>
+            These categories are practical rather than definitive. Different forms
+            of art and knowledge constantly overlap, and the boundaries between
+            them are often less clear than they might appear. The archive follows
+            those crossings rather than attempting to resolve them.
+          </p>
+        </div>
 
       </section>
 
     </main>
 
-
-    <!-- FOOTER -->
     <footer class="site-footer">
-
       <span>© 2026 Elia Pilati</span>
-
-      <a href="./Articles.html">
-        Back to Articles ↗
-      </a>
-
+      <a href="../../index.html">Back to home ↗</a>
     </footer>
 
   </div>
 
-
-  <!-- THEME SWITCHING -->
   <script>
     (function () {
       const toggle = document.getElementById("theme-toggle");
-
       if (!toggle) return;
 
       function updateToggle(theme) {
         const isDark = theme === "dark";
 
         toggle.textContent = isDark ? "Day mode" : "Night mode";
-
         toggle.setAttribute(
           "aria-label",
           isDark ? "Switch to light theme" : "Switch to dark theme"
         );
-
         toggle.setAttribute("aria-pressed", String(isDark));
       }
 
